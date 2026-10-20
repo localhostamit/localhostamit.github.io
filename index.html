@@ -431,31 +431,14 @@
         };
 
         // --- APP ROOT ---
-        // --- APP ROOT ---
+       // --- APP ROOT ---
         const App = () => {
             const [darkMode, setDarkMode] = useState(true);
-            const [isNotFound, setIsNotFound] = useState(false);
 
             useEffect(() => {
                 if (darkMode) document.documentElement.classList.add("dark");
                 else document.documentElement.classList.remove("dark");
-
-                // Simple routing logic to trigger 404 page
-                const currentPath = window.location.pathname;
-                // If the path isn't the root, index.html, or your specific file name, show 404
-                if (currentPath !== "/" && currentPath !== "/index.html" && currentPath !== "/amitportfolio.html") {
-                    setIsNotFound(true);
-                }
             }, [darkMode]);
-
-            // Render the 404 page instead of the portfolio if URL is invalid
-            if (isNotFound) {
-                return (
-                    <div className="min-h-screen">
-                        <NotFound darkMode={darkMode} />
-                    </div>
-                );
-            }
 
             return (
                 <div className="min-h-screen">
@@ -472,9 +455,8 @@
 
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
     </script>
 </body>
 </html>
+
+     
