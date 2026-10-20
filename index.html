@@ -367,15 +367,95 @@
                 </div>
             </footer>
         );
+        // --- 404 NOT FOUND COMPONENT ---
+        const NotFound = ({ darkMode }) => {
+            return (
+                <section className={`min-h-screen flex items-center justify-center relative overflow-hidden ${darkMode ? "bg-[#161b22]" : "bg-slate-900"}`}>
+                    {/* Star Background Simulation */}
+                    <div className="absolute inset-0 opacity-70 pointer-events-none">
+                        <div className="absolute top-[15%] left-[25%] w-1.5 h-1.5 bg-white rounded-full"></div>
+                        <div className="absolute top-[35%] left-[85%] w-2 h-2 bg-white rounded-full"></div>
+                        <div className="absolute top-[65%] left-[15%] w-1 h-1 bg-white rounded-full"></div>
+                        <div className="absolute top-[85%] left-[75%] w-1.5 h-1.5 bg-white rounded-full"></div>
+                        <div className="absolute top-[45%] left-[45%] w-1 h-1 bg-white rounded-full"></div>
+                        <div className="absolute top-[20%] left-[70%] w-1 h-1 bg-white rounded-full"></div>
+                        <div className="absolute top-[75%] left-[30%] w-2 h-2 bg-white rounded-full"></div>
+                    </div>
 
+                    <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-12">
+                        
+                        {/* Left: Text Content */}
+                        <div className="text-center md:text-left flex-1">
+                            <h3 className="text-[#f59e0b] text-xl md:text-2xl font-semibold tracking-wide">Houston,</h3>
+                            <h3 className="text-[#f59e0b] text-xl md:text-2xl font-semibold tracking-wide mb-2">we have a problem.</h3>
+                            
+                            <h1 className="text-9xl md:text-[180px] font-extrabold text-white leading-none tracking-tighter mb-2">
+                                404
+                            </h1>
+                            
+                            <h2 className="text-4xl md:text-5xl text-[#f59e0b] font-bold mb-2">
+                                Page not found
+                            </h2>
+                            <p className="text-lg md:text-xl text-white font-mono mb-10">
+                                https://amitkumar.me/
+                            </p>
+                            
+                            {/* Replaced 'w3lab.rs' with your domain, directing user back to home */}
+                            <a href="/" className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-yellow-500 text-slate-900 px-8 py-3.5 rounded-[2rem] font-bold transition-all hover:-translate-y-1 shadow-lg">
+                                Learn more <i className="fas fa-chevron-right text-sm ml-1"></i>
+                            </a>
+                        </div>
+
+                        {/* Right: Astronaut Image */}
+                        <div className="flex-1 flex justify-center w-full max-w-md md:max-w-full relative">
+                            <style>{`
+                                @keyframes astronaut-float {
+                                    0% { transform: translateY(0px); }
+                                    50% { transform: translateY(-15px); }
+                                    100% { transform: translateY(0px); }
+                                }
+                                .animate-float {
+                                    animation: astronaut-float 6s ease-in-out infinite;
+                                }
+                            `}</style>
+                            {/* Make sure to save your astronaut image in the same directory and update the src below */}
+                            <img 
+                                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgM57btiQHB_J-icR6QEMMMpYzlvvGXi1h2lVqVyQB1HI2G0nc6icEz6VjUx_L3oIBH1E09AvfAjRfkDfRUbw_8mtFzfaVK59VRiB9-VxtpP8Ynh5RIFpCMrzPhkRPvdrO6Mm8JUO2gZIz9R0e4uvR9ZXV8MyxVYPXKfuU8q-CQUmtZkJCsVXEQC-FiMCiO/s1600/image-removebg-preview.png" 
+                                alt="Astronaut on Moon" 
+                                className="w-full h-auto object-contain drop-shadow-2xl animate-float"
+                            />
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // --- APP ROOT ---
         // --- APP ROOT ---
         const App = () => {
             const [darkMode, setDarkMode] = useState(true);
+            const [isNotFound, setIsNotFound] = useState(false);
 
             useEffect(() => {
                 if (darkMode) document.documentElement.classList.add("dark");
                 else document.documentElement.classList.remove("dark");
+
+                // Simple routing logic to trigger 404 page
+                const currentPath = window.location.pathname;
+                // If the path isn't the root, index.html, or your specific file name, show 404
+                if (currentPath !== "/" && currentPath !== "/index.html" && currentPath !== "/amitportfolio.html") {
+                    setIsNotFound(true);
+                }
             }, [darkMode]);
+
+            // Render the 404 page instead of the portfolio if URL is invalid
+            if (isNotFound) {
+                return (
+                    <div className="min-h-screen">
+                        <NotFound darkMode={darkMode} />
+                    </div>
+                );
+            }
 
             return (
                 <div className="min-h-screen">
@@ -389,6 +469,9 @@
                 </div>
             );
         };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
 
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
