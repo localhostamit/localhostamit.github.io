@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amit Kumar | Full-Stack Developer</title>
+    <title>Amit Kumar — Full-Stack Developer & AI Student Leader</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
@@ -15,7 +15,7 @@
             theme: {
                 extend: {
                     fontFamily: { 
-                        poppins: ['Poppins', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace']
                     }
                 }
@@ -24,45 +24,61 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Poppins', sans-serif; }
-        ::-webkit-scrollbar { width: 8px; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 4px; }
-        .dark ::-webkit-scrollbar-thumb { background-color: #475569; }
-        
+        ::-webkit-scrollbar-thumb { background-color: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        /* Subtle Architectural Dot Grid */
+        .bg-dot-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-dot-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
         /* Orbit Animations */
-        @keyframes shubham-home-orbit {
+        @keyframes orbit-spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        @keyframes shubham-home-counter-orbit {
+        @keyframes orbit-counter {
             from { transform: rotate(0deg); }
             to { transform: rotate(-360deg); }
         }
-        .home-orbit-track {
-            animation: shubham-home-orbit var(--home-orbit-duration) linear infinite;
+        .orbit-track {
+            animation: orbit-spin var(--orbit-duration) linear infinite;
         }
-        .home-counter-orbit {
-            animation: shubham-home-counter-orbit var(--home-orbit-duration) linear infinite;
+        .orbit-item {
+            animation: orbit-counter var(--orbit-duration) linear infinite;
         }
 
-        /* 3D Transform Utilities */
-        .perspective-1500 { perspective: 1500px; }
-        .transform-3d { transform-style: preserve-3d; }
+        /* Train Track Pulse Animation */
+        @keyframes train-pulse {
+            0% { top: 0%; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .train-signal {
+            animation: train-pulse 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-cyan-400/30 transition-colors duration-500 bg-slate-50 text-slate-950 dark:bg-[#070b14] dark:text-slate-100">
+<body class="antialiased selection:bg-indigo-500/30 transition-colors duration-300 bg-[#fafafa] text-slate-900 dark:bg-[#090d16] dark:text-slate-100">
     <div id="root"></div>
 
     <script type="text/babel" data-presets="react,env">
-        const { useState, useEffect, useRef } = React;
+        const { useState, useEffect } = React;
 
         // --- BRAND SVG LOGOS ---
-        const GoogleLogo = ({ className = "w-6 h-6" }) => (
-            <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google">
+        const GoogleLogo = ({ className = "w-5 h-5" }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" aria-label="Google">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
@@ -70,8 +86,8 @@
             </svg>
         );
 
-        const GeminiLogo = ({ className = "w-6 h-6" }) => (
-            <svg className={className} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google Gemini">
+        const GeminiLogo = ({ className = "w-5 h-5" }) => (
+            <svg className={className} viewBox="0 0 28 28" fill="none" aria-label="Google Gemini">
                 <defs>
                     <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#4285F4" />
@@ -83,15 +99,15 @@
             </svg>
         );
 
-        const AnthropicLogo = ({ className = "w-7 h-7", darkMode }) => (
-            <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Anthropic">
+        const AnthropicLogo = ({ className = "w-6 h-6", darkMode }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" aria-label="Anthropic">
                 <path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0H10.17L16.74 20h-3.603l-1.307-3.427H4.918L3.61 20H0L6.569 3.52zm4.132 9.959L8.374 7.367l-2.327 6.112h4.654z" fill={darkMode ? "#F5E6D3" : "#191919"}/>
             </svg>
         );
 
         const IndiaAILogo = ({ darkMode }) => (
             <div className="flex items-center gap-1.5" aria-label="IndiaAI">
-                <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
                     <circle cx="16" cy="16" r="13" stroke="url(#indiaAiGrad)" strokeWidth="2.5" strokeDasharray="4 2" />
                     <circle cx="16" cy="16" r="6" stroke="#1D4ED8" strokeWidth="1.8" />
                     <circle cx="16" cy="16" r="2" fill="#FF9933" />
@@ -103,7 +119,7 @@
                         </linearGradient>
                     </defs>
                 </svg>
-                <span className="text-sm font-extrabold tracking-tight">
+                <span className="text-xs font-extrabold tracking-tight">
                     <span className="text-[#FF9933]">India</span>
                     <span className={darkMode ? "text-cyan-300" : "text-[#138808]"}>AI</span>
                 </span>
@@ -112,65 +128,127 @@
 
         const RelianceLogo = ({ darkMode }) => (
             <div className="flex items-center gap-2" aria-label="Reliance Skill Academy">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 text-xs font-extrabold text-white shadow-sm">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 text-xs font-extrabold text-white">
                     R
                 </span>
                 <span className={`text-xs font-bold tracking-tight ${darkMode ? "text-slate-200" : "text-slate-800"}`}>Reliance</span>
             </div>
         );
 
-        const SamsungInnovationLogo = ({ darkMode }) => (
-            <div className="flex items-center gap-2.5">
-                <div className="flex items-center justify-center rounded-xl bg-[#1428A0] px-3 py-1.5 shadow-md">
-                    <span className="font-extrabold tracking-[0.14em] text-white text-xs sm:text-sm">SAMSUNG</span>
-                </div>
-                <div className="flex flex-col leading-tight">
-                    <span className={`text-[11px] font-bold uppercase tracking-wider ${darkMode ? "text-cyan-300" : "text-[#1428A0]"}`}>Innovation</span>
-                    <span className={`text-[10px] font-semibold uppercase tracking-widest ${darkMode ? "text-slate-400" : "text-slate-500"}`}>Campus</span>
-                </div>
+        const SamsungBadge = () => (
+            <span className="inline-flex items-center rounded-md bg-[#1428A0] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white">
+                SAMSUNG
+            </span>
+        );
+
+        // --- SECTION HEADER HELPER ---
+        const SectionHeading = ({ eyebrow, title, description, darkMode }) => (
+            <div className="mb-12 max-w-2xl">
+                <p className={`font-mono text-xs font-semibold uppercase tracking-[0.2em] mb-2.5 ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
+                    // {eyebrow}
+                </p>
+                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    {title}
+                </h2>
+                {description && (
+                    <p className={`mt-3 text-sm sm:text-base leading-relaxed ${darkMode ? "text-slate-400" : "text-slate-600"}`}>
+                        {description}
+                    </p>
+                )}
             </div>
         );
 
-        // --- NAVIGATION COMPONENT ---
+        // --- FLOATING NAVBAR (DESKTOP + MOBILE DRAWER) ---
         const Navbar = ({ darkMode, setDarkMode }) => {
-            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            const [mobileOpen, setMobileOpen] = useState(false);
             const navLinks = [
-                { href: "#home", label: "Home" },
-                { href: "#overview", label: "Overview" },
-                { href: "#experience", label: "Experience" },
-                { href: "#leadership", label: "Leadership" },
+                { href: "#about", label: "About" },
+                { href: "#journey", label: "Journey" },
                 { href: "#projects", label: "Projects" },
                 { href: "#certifications", label: "Certifications" },
                 { href: "#contact", label: "Contact" },
             ];
 
             return (
-                <nav className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-500 ${darkMode ? "border-white/10 text-white shadow-[0_12px_40px_rgba(2,6,23,0.28)]" : "border-slate-200/70 text-slate-950 shadow-[0_12px_40px_rgba(15,23,42,0.07)]"}`}>
-                    <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-6 lg:px-8">
-                        <a href="#home" className="group flex items-center gap-3">
-                            <span className="text-lg font-bold tracking-tight sm:text-xl">Amit Kumar</span>
-                        </a>
-                        <ul className="hidden items-center gap-1 lg:flex">
-                            {navLinks.map((link) => (
-                                <li key={link.href}>
-                                    <a href={link.href} className={`group relative block rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-300 ${darkMode ? "text-slate-300 hover:bg-white/5 hover:text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}>
-                                        {link.label}
-                                        <span className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-indigo-500 to-cyan-400 transition-transform duration-300 group-hover:scale-x-100" />
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="flex items-center gap-2">
-                            <button onClick={() => setDarkMode(!darkMode)} className={`group rounded-xl border p-2.5 transition-all duration-300 hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-white hover:bg-white/10" : "border-slate-200 bg-white text-black shadow-sm hover:border-indigo-200"}`}>
-                                <i className={`fas ${darkMode ? 'fa-sun' : 'fa-moon'} transition-transform duration-500 group-hover:rotate-12`}></i>
-                            </button>
+                <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
+                    <nav className={`mx-auto max-w-6xl rounded-2xl border backdrop-blur-xl transition-all duration-300 ${darkMode ? "border-white/10 bg-[#0d1320]/80 shadow-[0_8px_32px_rgba(0,0,0,0.4)]" : "border-slate-200/80 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.06)]"}`}>
+                        <div className="flex items-center justify-between px-4 py-3 sm:px-6">
+                            {/* Brand */}
+                            <a href="#home" className="flex items-center gap-2.5 group">
+                                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-500 font-mono text-xs font-bold text-white shadow-sm">
+                                    AK
+                                </span>
+                                <span className="text-base font-bold tracking-tight sm:text-lg">
+                                    Amit<span className="text-indigo-500">.</span>
+                                </span>
+                            </a>
+
+                            {/* Desktop Links */}
+                            <ul className="hidden items-center gap-1 md:flex">
+                                {navLinks.map((link) => (
+                                    <li key={link.href}>
+                                        <a 
+                                            href={link.href} 
+                                            className={`rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${darkMode ? "text-slate-300 hover:bg-white/5 hover:text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}
+                                        >
+                                            {link.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            {/* Actions */}
+                            <div className="flex items-center gap-2">
+                                <button 
+                                    onClick={() => setDarkMode(!darkMode)} 
+                                    aria-label="Toggle theme"
+                                    className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${darkMode ? "border-white/10 bg-white/5 text-amber-300 hover:bg-white/10" : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"}`}
+                                >
+                                    <i className={`fas ${darkMode ? 'fa-sun' : 'fa-moon'} text-sm`}></i>
+                                </button>
+
+                                <a 
+                                    href="#contact" 
+                                    className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-indigo-500"
+                                >
+                                    Hire Me
+                                </a>
+
+                                {/* Mobile Hamburger Button */}
+                                <button 
+                                    onClick={() => setMobileOpen(!mobileOpen)} 
+                                    aria-label="Toggle Menu"
+                                    className={`flex h-9 w-9 items-center justify-center rounded-xl border md:hidden ${darkMode ? "border-white/10 bg-white/5 text-slate-200" : "border-slate-200 bg-slate-50 text-slate-800"}`}
+                                >
+                                    <i className={`fas ${mobileOpen ? 'fa-times' : 'fa-bars'} text-sm`}></i>
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                </nav>
+
+                        {/* Mobile Navigation Drawer */}
+                        {mobileOpen && (
+                            <div className={`border-t px-4 py-4 md:hidden ${darkMode ? "border-white/10" : "border-slate-200"}`}>
+                                <ul className="flex flex-col space-y-1">
+                                    {navLinks.map((link) => (
+                                        <li key={link.href}>
+                                            <a 
+                                                href={link.href} 
+                                                onClick={() => setMobileOpen(false)}
+                                                className={`block rounded-xl px-3 py-2.5 text-sm font-medium ${darkMode ? "text-slate-200 hover:bg-white/5" : "text-slate-700 hover:bg-slate-100"}`}
+                                            >
+                                                {link.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </nav>
+                </header>
             );
         };
 
-        // --- HOME COMPONENT ---
+        // --- HERO SECTION ---
         const Home = ({ darkMode }) => {
             const OUTER_TECHNOLOGIES = [
                 { name: "MongoDB", icon: "fas fa-leaf", color: "#47A248", angle: -22 },
@@ -183,21 +261,21 @@
             const INNER_TECHNOLOGIES = [
                 { name: "HTML5", icon: "fab fa-html5", color: "#E34F26", angle: 8 },
                 { name: "CSS3", icon: "fab fa-css3-alt", color: "#2965F1", angle: 98 },
-                { name: "JavaScript", icon: "fab fa-js", color: "#F7DF1E", angle: 188 },
+                { name: "JS", icon: "fab fa-js", color: "#F7DF1E", angle: 188 },
                 { name: "C++", icon: "fas fa-code", color: "#00599C", angle: 278 },
             ];
 
             const TechnologyOrbit = ({ technologies, duration, inner }) => (
-                <div className={`home-orbit-track pointer-events-none absolute ${inner ? "inset-[22%]" : "inset-[10%]"}`} style={{ "--home-orbit-duration": duration }}>
+                <div className={`orbit-track pointer-events-none absolute ${inner ? "inset-[22%]" : "inset-[8%]"}`} style={{ "--orbit-duration": duration }}>
                     {technologies.map((tech) => (
                         <div key={tech.name} className="absolute inset-0" style={{ transform: `rotate(${tech.angle}deg)` }}>
                             <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
                                 <div style={{ transform: `rotate(${-tech.angle}deg)` }}>
-                                    <div className="home-counter-orbit relative flex flex-col items-center">
-                                        <div className={`flex items-center justify-center rounded-xl border shadow-lg ${inner ? "h-10 w-10" : "h-12 w-12"} ${darkMode ? "border-white/20 bg-[#151e32] shadow-black/30" : "border-slate-200 bg-white shadow-slate-900/10"}`}>
-                                            <i className={`${tech.icon} ${inner ? "text-lg" : "text-xl"}`} style={{ color: tech.color || (darkMode ? "#E2E8F0" : "#334155") }}></i>
+                                    <div className="orbit-item relative flex flex-col items-center">
+                                        <div className={`flex items-center justify-center rounded-xl border shadow-md ${inner ? "h-9 w-9 sm:h-10 sm:w-10" : "h-10 w-10 sm:h-12 sm:w-12"} ${darkMode ? "border-white/15 bg-[#121929]" : "border-slate-200 bg-white"}`}>
+                                            <i className={`${tech.icon} ${inner ? "text-base sm:text-lg" : "text-lg sm:text-xl"}`} style={{ color: tech.color }}></i>
                                         </div>
-                                        <span className={`absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium ${darkMode ? "text-slate-300" : "text-slate-600"}`}>{tech.name}</span>
+                                        <span className={`mt-1 whitespace-nowrap font-mono text-[9px] sm:text-[10px] font-medium ${darkMode ? "text-slate-400" : "text-slate-600"}`}>{tech.name}</span>
                                     </div>
                                 </div>
                             </div>
@@ -207,62 +285,78 @@
             );
 
             return (
-                <section id="home" className={`relative flex min-h-screen items-center overflow-hidden pt-16 transition-colors duration-500 ${darkMode ? "bg-[#070b14] text-white" : "bg-[linear-gradient(180deg,#f8fafc_0%,#eef2ff_48%,#f8fafc_100%)] text-slate-950"}`}>
+                <section id="home" className="bg-dot-grid relative flex min-h-screen items-center overflow-hidden pt-24 pb-16">
+                    {/* Ambient Subtle Glow */}
                     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                        <div className={`absolute -left-24 top-32 h-72 w-72 rounded-full blur-3xl animate-pulse ${darkMode ? "bg-indigo-600/20" : "bg-indigo-300/35"}`} />
-                        <div className={`absolute -right-24 top-44 h-80 w-80 rounded-full blur-3xl animate-pulse ${darkMode ? "bg-cyan-500/15" : "bg-cyan-200/45"}`} />
+                        <div className={`absolute -top-24 left-1/4 h-96 w-96 rounded-full blur-[120px] ${darkMode ? "bg-indigo-600/15" : "bg-indigo-400/20"}`} />
+                        <div className={`absolute bottom-0 right-1/4 h-96 w-96 rounded-full blur-[120px] ${darkMode ? "bg-cyan-500/10" : "bg-cyan-300/25"}`} />
                     </div>
 
-                    <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-10 lg:grid-cols-[1.08fr_0.92fr]">
+                    <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr]">
+                        {/* Left Column */}
                         <div className="order-2 text-center lg:order-1 lg:text-left">
-                            <div className={`mx-auto mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] lg:mx-0 ${darkMode ? "border-cyan-400/20 bg-cyan-400/5 text-cyan-300" : "border-indigo-200 bg-white/80 text-indigo-700"}`}>
-                                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.7)]" />
-                                Full-Stack Web Developer
+                            <div className={`mx-auto mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium lg:mx-0 ${darkMode ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
+                                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                                <span>Open to Software & Full-Stack Roles</span>
                             </div>
-                            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
-                                Hi, I'm <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">Amit Kumar</span>
+
+                            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
+                                Building scalable web apps &{" "}
+                                <span className="bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-400 bg-clip-text text-transparent">
+                                    campus AI communities.
+                                </span>
                             </h1>
-                            <p className={`mx-auto mt-6 max-w-2xl text-base font-light leading-6 sm:text-lg lg:mx-0 ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                                Self-driven developer experienced in building and managing platforms serving over 10,000+ users. I specialize in React, MERN stack, API integrations, and driving campus AI initiatives.
+
+                            <p className={`mx-auto mt-5 max-w-xl text-base leading-relaxed sm:text-lg lg:mx-0 ${darkMode ? "text-slate-400" : "text-slate-600"}`}>
+                                I'm <strong className={darkMode ? "text-white" : "text-slate-900"}>Amit Kumar</strong>, a Full-Stack Developer building platforms used by <strong className={darkMode ? "text-slate-200" : "text-slate-800"}>10,000+ students</strong>, specializing in the MERN stack, API integrations, and applied AI.
                             </p>
 
-                            {/* Current Leadership Pills */}
+                            {/* Active Leadership Badges */}
                             <div className="mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start">
-                                <a href="#leadership" className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-slate-200 hover:border-blue-400/40" : "border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:border-blue-300"}`}>
+                                <a href="#journey" className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/[0.03] text-slate-200 hover:border-blue-400/40" : "border-slate-200 bg-white text-slate-700 shadow-xs hover:border-blue-300"}`}>
                                     <GeminiLogo className="w-4 h-4" />
                                     <span>Google Gemini Student Ambassador</span>
                                 </a>
-                                <a href="#leadership" className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-slate-200 hover:border-indigo-400/40" : "border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:border-indigo-300"}`}>
-                                    <span className="inline-block h-2 w-2 rounded-full bg-[#1428A0] ring-2 ring-blue-400/50"></span>
-                                    <span>Batch Captain · Samsung Innovation Campus '26 (AI)</span>
+                                <a href="#journey" className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/[0.03] text-slate-200 hover:border-indigo-400/40" : "border-slate-200 bg-white text-slate-700 shadow-xs hover:border-indigo-300"}`}>
+                                    <SamsungBadge />
+                                    <span>Batch Captain · AI '26</span>
                                 </a>
                             </div>
-                            
-                            <div className="mt-8 flex justify-center gap-3 lg:justify-start perspective-1500">
-                                <a href="mailto:kumaramit02934@gmail.com" className={`group flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-500 transform-3d hover:-translate-y-2 hover:rotate-12 ${darkMode ? "border-white/10 bg-white/5 hover:bg-cyan-400/10 text-slate-200 hover:text-cyan-300" : "border-slate-200 bg-white hover:border-indigo-300 text-slate-700 hover:text-indigo-600"}`}>
-                                    <i className="fas fa-envelope text-xl transition-transform duration-500 group-hover:translate-z-4"></i>
+
+                            {/* Primary CTAs + Socials */}
+                            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                                <a href="#projects" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-500">
+                                    View Projects <i className="fas fa-arrow-right text-xs"></i>
                                 </a>
-                                <a href="https://github.com/localhostamit" target="_blank" className={`group flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-500 transform-3d hover:-translate-y-2 hover:rotate-12 ${darkMode ? "border-white/10 bg-white/5 hover:bg-cyan-400/10 text-slate-200 hover:text-cyan-300" : "border-slate-200 bg-white hover:border-indigo-300 text-slate-700 hover:text-indigo-600"}`}>
-                                    <i className="fab fa-github text-xl transition-transform duration-500 group-hover:translate-z-4"></i>
+                                <a href="#journey" className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-white hover:bg-white/10" : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"}`}>
+                                    My Timeline
                                 </a>
-                                <a href="https://linkedin.com/in/amitkumar7988" target="_blank" className={`group flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-500 transform-3d hover:-translate-y-2 hover:rotate-12 ${darkMode ? "border-white/10 bg-white/5 hover:bg-cyan-400/10 text-slate-200 hover:text-cyan-300" : "border-slate-200 bg-white hover:border-indigo-300 text-slate-700 hover:text-indigo-600"}`}>
-                                    <i className="fab fa-linkedin-in text-xl transition-transform duration-500 group-hover:translate-z-4"></i>
-                                </a>
+                                <div className="flex items-center gap-2 pl-1">
+                                    <a href="https://github.com/localhostamit" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-slate-300 hover:text-white" : "border-slate-200 bg-white text-slate-700 hover:text-slate-950"}`}>
+                                        <i className="fab fa-github text-lg"></i>
+                                    </a>
+                                    <a href="https://linkedin.com/in/amitkumar7988" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-slate-300 hover:text-white" : "border-slate-200 bg-white text-slate-700 hover:text-slate-950"}`}>
+                                        <i className="fab fa-linkedin-in text-lg"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
+                        {/* Right Column: Orbit Visual */}
                         <div className="order-1 flex w-full justify-center lg:order-2">
-                            <figure className="relative m-0 aspect-square w-full max-w-[400px]">
-                                <div className={`absolute inset-[10%] rounded-full border-2 border-dashed ${darkMode ? "border-slate-500/65" : "border-slate-400/70"}`} />
-                                <div className={`absolute inset-[22%] rounded-full border border-dashed ${darkMode ? "border-slate-500/65" : "border-slate-400/70"}`} />
-                                <TechnologyOrbit technologies={OUTER_TECHNOLOGIES} duration="15s" inner={false} darkMode={darkMode}/>
-                                <TechnologyOrbit technologies={INNER_TECHNOLOGIES} duration="10s" inner={true} darkMode={darkMode}/>
-                                <div className="absolute inset-[26%] z-10 overflow-hidden rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-2xl border-4 border-white/10">
-                                    <img 
-                                        src="profile.jpg" 
-                                        alt="Amit Kumar" 
-                                        className="h-full w-full object-cover scale-110"
-                                    />
+                            <figure className="relative m-0 aspect-square w-full max-w-[300px] sm:max-w-[370px]">
+                                <div className={`absolute inset-[8%] rounded-full border border-dashed ${darkMode ? "border-slate-700" : "border-slate-300"}`} />
+                                <div className={`absolute inset-[22%] rounded-full border border-dashed ${darkMode ? "border-slate-700/80" : "border-slate-300/80"}`} />
+                                <TechnologyOrbit technologies={OUTER_TECHNOLOGIES} duration="22s" inner={false} />
+                                <TechnologyOrbit technologies={INNER_TECHNOLOGIES} duration="14s" inner={true} />
+                                <div className="absolute inset-[27%] z-10 overflow-hidden rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 p-1 shadow-2xl">
+                                    <div className="h-full w-full overflow-hidden rounded-full bg-slate-900">
+                                        <img 
+                                            src="profile.jpg" 
+                                            alt="Amit Kumar" 
+                                            className="h-full w-full object-cover scale-105"
+                                        />
+                                    </div>
                                 </div>
                             </figure>
                         </div>
@@ -271,239 +365,347 @@
             );
         };
 
-        // --- OVERVIEW COMPONENT ---
-        const Overview = ({ darkMode }) => {
-            const experiences = [
+        // --- BENTO GRID OVERVIEW SECTION ---
+        const AboutBento = ({ darkMode }) => {
+            const cardBase = `rounded-3xl border p-6 sm:p-7 transition-colors ${darkMode ? "border-white/10 bg-[#0f1523]/90" : "border-slate-200/90 bg-white shadow-xs"}`;
+
+            const techGroups = [
+                { label: "Frontend", items: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5 / CSS3"] },
+                { label: "Backend & Cloud", items: ["Node.js", "Express", "MongoDB", "Firebase", "REST APIs"] },
+                { label: "Languages & Tools", items: ["C / C++", "Java", "Git & GitHub", "Linux", "SEO"] }
+            ];
+
+            return (
+                <section id="about" className={`py-20 sm:py-24 border-t ${darkMode ? "border-white/5 bg-[#0b101b]" : "border-slate-200/60 bg-slate-50/70"}`}>
+                    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                        <SectionHeading 
+                            eyebrow="Overview" 
+                            title="Snapshot & Technical Stack" 
+                            description="A quick overview of my academic background, user impact, and core engineering toolkit."
+                            darkMode={darkMode} 
+                        />
+
+                        <div className="grid gap-5 md:grid-cols-12">
+                            {/* Bio Card */}
+                            <div className={`${cardBase} md:col-span-7 flex flex-col justify-between`}>
+                                <div>
+                                    <div className="inline-flex items-center gap-2 rounded-lg bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-400 mb-4">
+                                        <i className="fas fa-terminal"></i> Developer Profile
+                                    </div>
+                                    <h3 className="text-xl sm:text-2xl font-bold leading-snug">
+                                        Turning practical student & community problems into fast web products.
+                                    </h3>
+                                    <p className={`mt-3 text-sm leading-7 ${darkMode ? "text-slate-400" : "text-slate-600"}`}>
+                                        From scaling <span className="font-semibold text-indigo-400">PyqHubs.in</span> to serve over 10,000 Kurukshetra University students to building real-time WebRTC apps and government mandi dashboards, I focus on clean architecture, accessibility, and fast load times.
+                                    </p>
+                                </div>
+
+                                <div className={`mt-6 grid grid-cols-3 gap-4 border-t pt-5 ${darkMode ? "border-white/10" : "border-slate-100"}`}>
+                                    <div>
+                                        <p className="text-2xl font-extrabold text-indigo-500">10K+</p>
+                                        <p className={`text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>Platform Users</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-2xl font-extrabold text-cyan-500">MERN</p>
+                                        <p className={`text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>Core Stack</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-2xl font-extrabold text-emerald-500">2x</p>
+                                        <p className={`text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>AI Campus Roles</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Education Card */}
+                            <div className={`${cardBase} md:col-span-5 flex flex-col justify-between`}>
+                                <div>
+                                    <div className="inline-flex items-center gap-2 rounded-lg bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400 mb-4">
+                                        <i className="fas fa-graduation-cap"></i> Education
+                                    </div>
+                                    <h3 className="text-lg font-bold">Bachelor of Computer Applications (BCA)</h3>
+                                    <p className={`mt-2 text-sm font-medium ${darkMode ? "text-slate-300" : "text-slate-700"}`}>
+                                        Shaheed Udham Singh Government College
+                                    </p>
+                                    <p className={`text-xs mt-0.5 ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                        Matak Majri, Indri, Karnal · Kurukshetra University (KUK)
+                                    </p>
+                                </div>
+                                <div className={`mt-6 flex items-center justify-between rounded-2xl border px-4 py-3 ${darkMode ? "border-white/10 bg-white/[0.03]" : "border-slate-200/80 bg-slate-50"}`}>
+                                    <span className={`text-xs font-medium ${darkMode ? "text-slate-400" : "text-slate-500"}`}>Graduation</span>
+                                    <span className="font-mono text-xs font-bold text-indigo-400">Expected 2027</span>
+                                </div>
+                            </div>
+
+                            {/* Full-Width Skillset Bento */}
+                            <div className={`${cardBase} md:col-span-12`}>
+                                <div className="grid gap-6 md:grid-cols-3">
+                                    {techGroups.map((group) => (
+                                        <div key={group.label}>
+                                            <p className={`font-mono text-xs font-semibold uppercase tracking-wider mb-3 ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                                {group.label}
+                                            </p>
+                                            <div className="flex flex-wrap gap-2">
+                                                {group.items.map((tech) => (
+                                                    <span 
+                                                        key={tech} 
+                                                        className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${darkMode ? "border-white/10 bg-white/[0.04] text-slate-200" : "border-slate-200 bg-slate-50 text-slate-700"}`}
+                                                    >
+                                                        {tech}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // --- TRAIN-TRACK TIMELINE (EXPERIENCE & LEADERSHIP) ---
+        const TrainTimeline = ({ darkMode }) => {
+            const stations = [
                 {
-                    title: "Background",
-                    icon: "fas fa-user",
-                    content: "Hi, I'm Amit Kumar, a passionate Full-Stack Web Developer and campus tech leader. I enjoy building responsive, scalable, and user-focused web applications utilizing modern frameworks, AI tools, and API integrations."
+                    id: "gemini-ambassador",
+                    status: "CURRENT · CAMPUS LEADERSHIP",
+                    active: true,
+                    period: "2026 — Present",
+                    role: "Google Gemini Student Ambassador",
+                    org: "Team Gemini · Google",
+                    location: "Shaheed Udham Singh Government College, Matak Majri, Indri, Karnal",
+                    accent: "from-[#4285F4] via-[#9B72CB] to-[#D96570]",
+                    dotColor: "bg-blue-500",
+                    ringColor: "ring-blue-500/30",
+                    badge: (
+                        <div className="flex items-center gap-2">
+                            <GoogleLogo className="w-4 h-4" />
+                            <span className="text-slate-400">×</span>
+                            <GeminiLogo className="w-4 h-4" />
+                        </div>
+                    ),
+                    summary: "Selected to represent Google Gemini on campus. Leading AI literacy sessions, hands-on prompt & developer workshops, and mentoring peers in building Gemini-powered student projects.",
+                    tags: ["Generative AI", "Community Leadership", "Workshops"]
                 },
                 {
-                    title: "Education",
-                    icon: "fas fa-graduation-cap",
-                    items: [
-                        { 
-                            duration: "Expected 2027", 
-                            degree: "Bachelor of Computer Applications (BCA)", 
-                            institution: "Shaheed Udham Singh Government College, Matak Majri, Indri (Karnal) · Kurukshetra University (KUK)" 
-                        }
-                    ]
+                    id: "samsung-captain",
+                    status: "BATCH 2026 · AI COHORT",
+                    active: true,
+                    period: "2026 — Present",
+                    role: "Batch Captain — Samsung Innovation Campus",
+                    org: "Samsung Innovation Campus · Artificial Intelligence Track",
+                    location: "Karnal, Haryana, India",
+                    accent: "from-[#1428A0] via-blue-500 to-cyan-400",
+                    dotColor: "bg-cyan-400",
+                    ringColor: "ring-cyan-400/30",
+                    badge: <SamsungBadge />,
+                    summary: "Serving as Batch Captain for the 2026 AI Cohort—coordinating cohort operations, facilitating peer problem-solving, and driving applied machine learning & AI capstone projects.",
+                    tags: ["Artificial Intelligence", "Cohort Lead", "Python & ML"]
                 },
                 {
-                    title: "Skillset",
-                    icon: "fas fa-laptop-code",
-                    content: "Frontend: HTML5, CSS, JS, React.js, Tailwind. Backend: Node.js, Express, MongoDB, Firebase, APIs, C/C++/Java. Tools: Git/GitHub, Linux, SEO, Blogger CMS, Generative AI."
+                    id: "techprecision-intern",
+                    status: "INTERNSHIP · COMPLETED",
+                    active: false,
+                    period: "Jun 2026 — Jul 2026 · 2 mos",
+                    role: "Web Development Intern",
+                    org: "TechPrecision Innovations India Private Limited",
+                    location: "Karnal, Haryana, India · On-site",
+                    accent: "from-indigo-500 to-violet-500",
+                    dotColor: "bg-indigo-500",
+                    ringColor: "ring-indigo-500/30",
+                    badge: (
+                        <span className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold ${darkMode ? "bg-indigo-500/15 text-indigo-300" : "bg-indigo-50 text-indigo-700"}`}>
+                            <i className="fas fa-building text-[10px]"></i> On-site Internship
+                        </span>
+                    ),
+                    summary: "Focused on modern full-stack web development using the MERN stack. Deepened hands-on workflows with Git and GitHub version control while collaborating on production deployment pipelines in a fast-paced startup environment.",
+                    tags: ["MERN Stack", "Git & GitHub", "Deployment", "Startup Agile"],
+                    certLink: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9dbjtbzxrr14oebpUhP0Re4RmSPDoH0XXbZLlt_Vm2a-DV9dj6EUTDOkvcL9B4t0Sgj26QxBunawAzrV615YswT6eHt4_g7AW8Dn4FqfWt3c2OL8Gh3UnMOeL07v6ZUPtK_dNAeyZA_k0eVD2Zlyq-VBlhfliH6DX71_p59D_oDtctgjKSB-3P6lr35FR/s1600/image.png"
                 }
             ];
 
             return (
-                <section id="overview" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
-                    <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-                        <div className="mb-16 text-center">
-                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">OVER<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">VIEW</span></h2>
-                        </div>
-                        <div className="grid max-w-5xl mx-auto gap-6 lg:grid-cols-3 perspective-1500">
-                            {experiences.map((exp, index) => (
-                                <article key={index} className={`group relative overflow-hidden rounded-3xl border p-6 transition-all duration-700 transform-3d hover:-translate-y-2 hover:rotate-1 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/25" : "border-slate-200 bg-white hover:border-indigo-200 shadow-lg"}`}>
-                                    <div className="mb-5 flex items-center gap-4">
-                                        <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl shadow-inner ${darkMode ? "bg-white/10" : "bg-indigo-50 text-indigo-600"}`}>
-                                            <i className={exp.icon}></i>
-                                        </span>
-                                        <h3 className="text-xl font-bold">{exp.title}</h3>
-                                    </div>
-                                    {exp.content && <p className={`leading-7 text-sm ${darkMode ? "text-slate-300" : "text-slate-600"}`}>{exp.content}</p>}
-                                    {exp.items && (
-                                        <div className="mt-5 space-y-5">
-                                            {exp.items.map((item, idx) => (
-                                                <div key={idx} className="relative pl-5 border-l-2 border-indigo-500">
-                                                    <p className="font-semibold">{item.degree}</p>
-                                                    <p className={`mt-1 text-sm font-medium ${darkMode ? "text-cyan-300" : "text-indigo-600"}`}>{item.duration}</p>
-                                                    <p className={`mt-2 text-sm leading-6 ${darkMode ? "text-slate-400" : "text-slate-500"}`}>{item.institution}</p>
+                <section id="journey" className="py-20 sm:py-24">
+                    <div className="mx-auto max-w-5xl px-4 sm:px-6">
+                        <SectionHeading 
+                            eyebrow="Track Record" 
+                            title="Experience & Leadership" 
+                            description="Follow the track through my current AI leadership roles and industry engineering internship."
+                            darkMode={darkMode} 
+                        />
+
+                        {/* Train Track Container */}
+                        <div className="relative pl-8 sm:pl-12">
+                            {/* Continuous Vertical Rail Line */}
+                            <div className={`absolute left-[11px] sm:left-[19px] top-2 bottom-2 w-[3px] rounded-full overflow-hidden ${darkMode ? "bg-slate-800" : "bg-slate-200"}`}>
+                                {/* Moving Train Light Pulse */}
+                                <div className="train-signal absolute left-0 h-28 w-full bg-gradient-to-b from-transparent via-cyan-400 to-indigo-500"></div>
+                            </div>
+
+                            <div className="space-y-8 sm:space-y-10">
+                                {stations.map((item) => (
+                                    <div key={item.id} className="relative group">
+                                        {/* Train Station Dot Node */}
+                                        <div className="absolute -left-8 sm:-left-12 top-6 flex items-center justify-center">
+                                            <span className={`relative flex h-6 w-6 items-center justify-center rounded-full border-4 ${darkMode ? "border-[#090d16] bg-slate-900" : "border-[#fafafa] bg-white"} ring-4 ${item.ringColor}`}>
+                                                <span className={`h-2.5 w-2.5 rounded-full ${item.dotColor} ${item.active ? "animate-pulse" : ""}`}></span>
+                                            </span>
+                                        </div>
+
+                                        {/* Horizontal Connector Tick (Train Spur) */}
+                                        <div className={`hidden sm:block absolute -left-6 top-[35px] h-[2px] w-6 ${darkMode ? "bg-slate-800 group-hover:bg-cyan-500/50" : "bg-slate-200 group-hover:bg-indigo-400"} transition-colors`}></div>
+
+                                        {/* Station Card */}
+                                        <article className={`relative overflow-hidden rounded-3xl border p-6 sm:p-7 transition-all duration-300 ${darkMode ? "border-white/10 bg-[#0f1523]/90 hover:border-white/20" : "border-slate-200 bg-white shadow-xs hover:border-indigo-200 hover:shadow-md"}`}>
+                                            <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${item.accent}`}></div>
+
+                                            {/* Top Meta Row */}
+                                            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                                <div className="flex items-center gap-3">
+                                                    {item.badge}
+                                                    <span className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${item.active ? "text-emerald-400" : (darkMode ? "text-slate-400" : "text-slate-500")}`}>
+                                                        {item.status}
+                                                    </span>
                                                 </div>
-                                            ))}
-                                        </div>
-                                    )}
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            );
-        };
-
-        // --- EXPERIENCE COMPONENT ---
-        const Experience = ({ darkMode }) => {
-            return (
-                <section id="experience" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
-                    <div className="relative mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
-                        <div className="mb-16 text-center">
-                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">EXPERI<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">ENCE</span></h2>
-                        </div>
-
-                        <article className={`group relative overflow-hidden rounded-3xl border p-7 sm:p-9 transition-all duration-700 hover:-translate-y-1.5 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/30 shadow-xl" : "border-slate-200 bg-white hover:border-indigo-300 shadow-lg"}`}>
-                            <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400"></div>
-                            
-                            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                                <div className="flex items-start gap-4">
-                                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${darkMode ? "bg-indigo-500/15 text-cyan-300 border border-indigo-400/20" : "bg-indigo-50 text-indigo-600 border border-indigo-100"}`}>
-                                        <i className="fas fa-briefcase"></i>
-                                    </div>
-                                    <div>
-                                        <h3 className="text-2xl font-bold leading-snug">Web Development Intern</h3>
-                                        <p className={`mt-1 text-sm font-semibold ${darkMode ? "text-cyan-300" : "text-indigo-600"}`}>
-                                            TechPrecision Innovations India Private Limited · Internship
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className={`flex flex-col sm:items-end text-xs font-medium gap-1.5 ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
-                                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 border ${darkMode ? "border-white/10 bg-white/5 text-slate-200" : "border-slate-200 bg-slate-50 text-slate-700"}`}>
-                                        <i className="far fa-calendar-alt text-cyan-400"></i> Jun 2026 - Jul 2026 · 2 mos
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5 px-1">
-                                        <i className="fas fa-map-marker-alt text-indigo-400"></i> Karnal, Haryana, India · On-site
-                                    </span>
-                                </div>
-                            </div>
-
-                            <p className={`mt-6 text-sm leading-7 ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                                During my internship at Precisiontech Innovation India Pvt Ltd, I focused on modern web development, particularly with the MERN stack. This role allowed me to deepen my understanding of version control using Git and GitHub while collaborating on deployment processes. The experience provided valuable insights into the dynamic culture of a startup, enhancing both my technical skills and adaptability.
-                            </p>
-
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-5 border-slate-200/20">
-                                <div className="flex flex-wrap gap-2">
-                                    {["MERN Stack", "Git & GitHub", "Deployment", "Full-Stack"].map((skill, idx) => (
-                                        <span key={idx} className={`text-xs px-3 py-1 rounded-full font-medium ${darkMode ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" : "bg-indigo-50 text-indigo-700 border border-indigo-200"}`}>
-                                            {skill}
-                                        </span>
-                                    ))}
-                                </div>
-                                <a 
-                                    href="https://media.licdn.com/dms/image/v2/D4D2DAQGBTHMBWhDpwA/profile-treasury-document-images_1920/B4DZ_DLwDYIoAk-/1/1785686066901?e=1797465600&v=beta&t=gjxko1VNzXhkxg_3IckIu7WsdPcG40cbb5a4SiSdvTE" 
-                                    target="_blank" 
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 px-4 py-2 text-xs font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5"
-                                >
-                                    <i className="fas fa-certificate"></i> View Certificate <i className="fas fa-external-link-alt text-[10px]"></i>
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-            );
-        };
-
-        // --- LEADERSHIP & ROLES COMPONENT ---
-        const Leadership = ({ darkMode }) => {
-            return (
-                <section id="leadership" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
-                    <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-                        <div className="mb-16 text-center">
-                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">LEADER<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">SHIP</span></h2>
-                        </div>
-
-                        <div className="grid gap-7 md:grid-cols-2 perspective-1500">
-                            {/* Google Gemini Student Ambassador Card */}
-                            <article className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-2 ${darkMode ? "border-white/10 bg-white/5 hover:border-blue-400/35 shadow-xl" : "border-slate-200 bg-white hover:border-blue-300 shadow-lg"}`}>
-                                <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-[#4285F4] via-[#9B72CB] to-[#D96570]"></div>
-                                <div className="p-7 flex flex-col h-full">
-                                    <div className="mb-6 flex items-center justify-between gap-4">
-                                        <div className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2 ${darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-slate-50"}`}>
-                                            <GoogleLogo className="w-6 h-6" />
-                                            <span className={`h-5 w-px ${darkMode ? "bg-white/15" : "bg-slate-300"}`}></span>
-                                            <div className="flex items-center gap-1.5">
-                                                <GeminiLogo className="w-5 h-5" />
-                                                <span className="text-sm font-bold tracking-tight bg-gradient-to-r from-[#4285F4] via-[#9B72CB] to-[#D96570] bg-clip-text text-transparent">Gemini</span>
+                                                <span className={`font-mono text-xs font-medium rounded-lg px-2.5 py-1 ${darkMode ? "bg-white/5 text-slate-300" : "bg-slate-100 text-slate-700"}`}>
+                                                    {item.period}
+                                                </span>
                                             </div>
-                                        </div>
-                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                            Current
-                                        </span>
+
+                                            {/* Role & Organization */}
+                                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                                                {item.role}
+                                            </h3>
+                                            <p className={`mt-1 text-sm font-semibold ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
+                                                {item.org}
+                                            </p>
+                                            <p className={`mt-1 flex items-center gap-1.5 text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                                <i className="fas fa-map-marker-alt text-[11px]"></i>
+                                                <span>{item.location}</span>
+                                            </p>
+
+                                            {/* Description */}
+                                            <p className={`mt-4 text-sm leading-7 ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                                                {item.summary}
+                                            </p>
+
+                                            {/* Footer Tags & Certificate Button */}
+                                            <div className={`mt-5 flex flex-wrap items-center justify-between gap-4 border-t pt-4 ${darkMode ? "border-white/10" : "border-slate-100"}`}>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {item.tags.map((tag) => (
+                                                        <span key={tag} className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-medium ${darkMode ? "bg-white/[0.04] text-slate-300" : "bg-slate-100 text-slate-700"}`}>
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+
+                                                {item.certLink && (
+                                                    <a 
+                                                        href={item.certLink} 
+                                                        target="_blank" 
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-indigo-500"
+                                                    >
+                                                        <i className="fas fa-award"></i> View Certificate <i className="fas fa-external-link-alt text-[10px]"></i>
+                                                    </a>
+                                                )}
+                                            </div>
+                                        </article>
                                     </div>
-
-                                    <p className={`text-xs font-bold uppercase tracking-widest mb-1.5 ${darkMode ? "text-blue-400" : "text-blue-600"}`}>
-                                        Team Gemini · Google
-                                    </p>
-                                    <h3 className="text-2xl font-bold leading-snug mb-3">
-                                        Google Gemini Student Ambassador
-                                    </h3>
-                                    <p className={`text-sm leading-7 mb-6 flex-grow ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                                        Representing Google Gemini on campus by hosting AI awareness sessions, hands-on workshops, and mentoring students to build practical Gemini-powered projects.
-                                    </p>
-
-                                    <div className={`mt-auto flex items-start gap-2.5 border-t pt-4 text-xs font-medium ${darkMode ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}>
-                                        <i className="fas fa-university mt-0.5 text-blue-400"></i>
-                                        <span>Shaheed Udham Singh Government College, Matak Majri, Indri, Karnal</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            {/* Samsung Innovation Campus Batch Captain Card */}
-                            <article className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-2 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/35 shadow-xl" : "border-slate-200 bg-white hover:border-indigo-300 shadow-lg"}`}>
-                                <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-[#1428A0] via-blue-500 to-cyan-400"></div>
-                                <div className="p-7 flex flex-col h-full">
-                                    <div className="mb-6 flex items-center justify-between gap-4">
-                                        <SamsungInnovationLogo darkMode={darkMode} />
-                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                            Batch 2026
-                                        </span>
-                                    </div>
-
-                                    <p className={`text-xs font-bold uppercase tracking-widest mb-1.5 ${darkMode ? "text-cyan-400" : "text-[#1428A0]"}`}>
-                                        AI Cohort · Leadership
-                                    </p>
-                                    <h3 className="text-2xl font-bold leading-snug mb-3">
-                                        Batch Captain — Samsung Innovation Campus
-                                    </h3>
-                                    <p className={`text-sm leading-7 mb-6 flex-grow ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                                        Leading and coordinating the Batch 2026 Artificial Intelligence Cohort, facilitating peer collaboration, and driving applied AI capstone initiatives.
-                                    </p>
-
-                                    <div className={`mt-auto flex items-center justify-between border-t pt-4 text-xs font-medium ${darkMode ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}>
-                                        <span className="inline-flex items-center gap-2">
-                                            <i className="fas fa-brain text-cyan-400"></i>
-                                            Artificial Intelligence Track
-                                        </span>
-                                        <span className={`font-semibold ${darkMode ? "text-cyan-300" : "text-[#1428A0]"}`}>2026 Cohort</span>
-                                    </div>
-                                </div>
-                            </article>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </section>
             );
         };
 
-        // --- PROJECTS COMPONENT ---
+        // --- PROJECTS SECTION ---
         const Projects = ({ darkMode }) => {
             const projects = [
-                { title: "PyqHubs.in", desc: "Educational platform serving 10,000+ KUK students. Built with Blogger CMS and Google Drive API.", tech: ["Blogger", "SEO", "Drive API"], live: "https://www.pyqhubs.in" },
-                { title: "AmitFlix", desc: "Dynamic movie database fetching real-time data via Open Movie APIs with Firebase authentication.", tech: ["JavaScript", "Firebase", "REST API"], live: "https://amitflix.localhostamit.me" },
-                { title: "GhostLink", desc: "Secure, P2P web chat application enabling direct communication using WebRTC and PeerJS.", tech: ["WebRTC", "PeerJS", "JavaScript"], live: "https://ghostlink.localhostamit.me" },
-                { title: "KisanMitra", desc: "Agricultural dashboard displaying real-time market rates via Government Open Data APIs.", tech: ["Gov API", "JavaScript", "HTML/CSS"], live: "https://kisanmitra.localhostamit.me" }
+                {
+                    title: "PyqHubs.in",
+                    category: "EdTech Platform · 10,000+ Users",
+                    desc: "High-traffic academic repository delivering Kurukshetra University past question papers and resources with optimized SEO and Google Drive API integration.",
+                    tech: ["Blogger CMS", "Google Drive API", "Technical SEO"],
+                    live: "https://www.pyqhubs.in",
+                    icon: "fas fa-book-open"
+                },
+                {
+                    title: "GhostLink",
+                    category: "Peer-to-Peer Communication",
+                    desc: "Zero-server-storage encrypted P2P web chat and video calling application engineered with WebRTC and PeerJS for direct browser-to-browser connections.",
+                    tech: ["WebRTC", "PeerJS", "JavaScript"],
+                    live: "https://ghostlink.localhostamit.me",
+                    icon: "fas fa-shield-alt"
+                },
+                {
+                    title: "KisanMitra",
+                    category: "Civic & Agri-Tech Dashboard",
+                    desc: "Real-time agricultural commodity price tracker pulling live Haryana mandi rates directly from Open Government Data (OGD) APIs.",
+                    tech: ["OGD Gov API", "JavaScript", "Responsive UI"],
+                    live: "https://kisanmitra.localhostamit.me",
+                    icon: "fas fa-seedling"
+                },
+                {
+                    title: "AmitFlix",
+                    category: "Media Discovery App",
+                    desc: "Interactive movie and series discovery interface powered by real-time Open Movie REST APIs and Firebase user authentication.",
+                    tech: ["JavaScript", "Firebase Auth", "REST API"],
+                    live: "https://amitflix.localhostamit.me",
+                    icon: "fas fa-film"
+                }
             ];
 
             return (
-                <section id="projects" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
-                    <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                        <div className="mb-16 text-center">
-                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">PRO<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">JECTS</span></h2>
-                        </div>
-                        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-2 perspective-1500">
-                            {projects.map((project, index) => (
-                                <article key={index} className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-2 hover:rotate-1 p-6 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/25" : "border-slate-200 bg-white hover:border-indigo-200 shadow-lg"}`}>
-                                    <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-                                    <p className={`text-sm mb-6 flex-grow ${darkMode ? "text-slate-400" : "text-slate-600"}`}>{project.desc}</p>
-                                    <div className="flex flex-wrap gap-2 mb-6">
-                                        {project.tech.map((t, i) => (
-                                            <span key={i} className={`text-xs px-3 py-1 rounded-full font-medium ${darkMode ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" : "bg-indigo-50 text-indigo-700 border border-indigo-200"}`}>{t}</span>
+                <section id="projects" className={`py-20 sm:py-24 border-t ${darkMode ? "border-white/5 bg-[#0b101b]" : "border-slate-200/60 bg-slate-50/70"}`}>
+                    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                        <SectionHeading 
+                            eyebrow="Selected Work" 
+                            title="Featured Projects" 
+                            description="Production web applications built for students, farmers, and everyday users."
+                            darkMode={darkMode} 
+                        />
+
+                        <div className="grid gap-6 md:grid-cols-2">
+                            {projects.map((project) => (
+                                <article 
+                                    key={project.title} 
+                                    className={`group flex flex-col justify-between rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 ${darkMode ? "border-white/10 bg-[#0f1523]/90 hover:border-indigo-400/40" : "border-slate-200 bg-white shadow-xs hover:border-indigo-300 hover:shadow-md"}`}
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between gap-4 mb-5">
+                                            <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${darkMode ? "bg-indigo-500/15 text-indigo-400" : "bg-indigo-50 text-indigo-600"}`}>
+                                                <i className={`${project.icon} text-lg`}></i>
+                                            </span>
+                                            <a 
+                                                href={project.live} 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                aria-label={`Open ${project.title}`}
+                                                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${darkMode ? "border-white/10 bg-white/5 text-slate-200 hover:border-cyan-400/40 hover:text-cyan-300" : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:text-indigo-600"}`}
+                                            >
+                                                Live Demo <i className="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                            </a>
+                                        </div>
+
+                                        <p className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${darkMode ? "text-cyan-400" : "text-indigo-600"}`}>
+                                            {project.category}
+                                        </p>
+                                        <h3 className="mt-1 text-2xl font-bold">{project.title}</h3>
+                                        <p className={`mt-3 text-sm leading-7 ${darkMode ? "text-slate-400" : "text-slate-600"}`}>
+                                            {project.desc}
+                                        </p>
+                                    </div>
+
+                                    <div className={`mt-6 flex flex-wrap gap-2 border-t pt-4 ${darkMode ? "border-white/10" : "border-slate-100"}`}>
+                                        {project.tech.map((t) => (
+                                            <span key={t} className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-medium ${darkMode ? "bg-white/[0.04] text-slate-300" : "bg-slate-100 text-slate-700"}`}>
+                                                {t}
+                                            </span>
                                         ))}
                                     </div>
-                                    <a href={project.live} target="_blank" className="inline-flex items-center gap-2 font-semibold text-sm hover:text-cyan-500 transition-colors">
-                                        View Live <i className="fas fa-external-link-alt"></i>
-                                    </a>
                                 </article>
                             ))}
                         </div>
@@ -512,7 +714,7 @@
             );
         };
 
-        // --- CERTIFICATES COMPONENT ---
+        // --- CERTIFICATIONS SECTION ---
         const Certificates = ({ darkMode }) => {
             const certs = [
                 {
@@ -521,91 +723,100 @@
                     date: "Issued Apr 2026",
                     credentialId: "ifqg86cscrut",
                     link: "https://verify.skilljar.com/c/ifqg86cscrut",
-                    logo: <AnthropicLogo className="w-7 h-7" darkMode={darkMode} />,
-                    gradient: "from-amber-400 via-orange-400 to-rose-400"
+                    logo: <AnthropicLogo className="w-6 h-6" darkMode={darkMode} />
                 },
                 {
                     title: "Introduction to AI",
                     issuer: "Google · Coursera",
                     date: "Issued Jun 2026",
                     link: "https://www.coursera.org/account/accomplishments/verify/NG1MP2PJK3SL",
-                    logo: <GoogleLogo className="w-7 h-7" />,
-                    gradient: "from-[#4285F4] via-[#34A853] to-[#FBBC05]"
+                    logo: <GoogleLogo className="w-6 h-6" />
                 },
                 {
                     title: "Front End Web Development",
                     issuer: "Reliance Skill Academy",
                     date: "Completed",
-                    link: "https://media.licdn.com/dms/image/v2/D562DAQFPU1EbrhQmFw/profile-treasury-image-shrink_1920_1920/B56Z6_mUaiGkAg-/0/1781330954162?e=1797084000&v=beta&t=fPg6gJf92VmBSPDYzXnnD5qvcOPrdfJPluAZ5TC4cyU",
-                    logo: <RelianceLogo darkMode={darkMode} />,
-                    gradient: "from-cyan-400 via-blue-500 to-indigo-500"
+                    link: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEBTJnhUAG3ioPbIEjCQrWnV_MWHzNGP3Gl7WbBT92LABTD9iD3PLnFsP6FxtRA4gqJ6h-yaITBIzXGXS0bxHtbpkLmwzfMAQn_5dOq1dHViU6CUynpwiGvwXYk6-GhcZTCFm6ak4SAe5WLcfd5iU79cEmxGmtR_sRqT3qfxzj3PfjouakEsa3hX8yvksK/s1600/image.png",
+                    logo: <RelianceLogo darkMode={darkMode} />
                 },
                 {
                     title: "Yuva AI for All",
                     issuer: "IndiaAI · Government Initiative",
                     date: "Completed",
-                    logo: <IndiaAILogo darkMode={darkMode} />,
-                    gradient: "from-[#FF9933] via-blue-500 to-[#138808]"
+                    logo: <IndiaAILogo darkMode={darkMode} />
                 },
                 {
-                    title: "FCCB",
-                    issuer: "Hartron",
+                    title: "FCCB (Computer Basics & Applications)",
+                    issuer: "HARTRON",
                     date: "Completed",
-                    logo: <i className="fas fa-desktop text-2xl text-amber-400"></i>,
-                    gradient: "from-orange-500 via-amber-500 to-yellow-400"
+                    logo: <i className="fas fa-laptop-code text-xl text-amber-400"></i>
                 }
             ];
 
             return (
-                <section id="certifications" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
-                    <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                        <div className="mb-16 text-center">
-                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">CERTI<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">FICATIONS</span></h2>
-                        </div>
-                        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3 perspective-1500">
-                            {certs.map((cert, index) => (
-                                <article key={index} className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-3 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/25 shadow-lg" : "border-slate-200 bg-white hover:border-indigo-200 shadow-xl"}`}>
-                                    <div className={`absolute left-0 top-0 h-1 w-full bg-gradient-to-r ${cert.gradient}`}></div>
-                                    <div className="p-6 flex flex-col h-full">
-                                        <div className={`inline-flex h-14 w-fit min-w-[3.5rem] items-center justify-center rounded-2xl px-3.5 mb-6 ${darkMode ? "bg-white/10" : "bg-slate-100"}`}>
+                <section id="certifications" className="py-20 sm:py-24">
+                    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                        <SectionHeading 
+                            eyebrow="Credentials" 
+                            title="Verified Certifications" 
+                            description="Industry-recognized certifications in Artificial Intelligence, Frontend Engineering, and Computing."
+                            darkMode={darkMode} 
+                        />
+
+                        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            {certs.map((cert) => (
+                                <article 
+                                    key={cert.title} 
+                                    className={`flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 ${darkMode ? "border-white/10 bg-[#0f1523]/90 hover:border-white/20" : "border-slate-200 bg-white shadow-xs hover:border-indigo-200"}`}
+                                >
+                                    <div>
+                                        <div className={`inline-flex h-12 w-fit min-w-[3rem] items-center justify-center rounded-2xl px-3 mb-5 ${darkMode ? "bg-white/[0.06]" : "bg-slate-100"}`}>
                                             {cert.logo}
                                         </div>
-                                        <p className={`mb-2 text-xs font-bold uppercase tracking-widest ${darkMode ? "text-cyan-400" : "text-indigo-600"}`}>{cert.issuer}</p>
-                                        <h3 className="mb-2 text-xl font-bold leading-snug">{cert.title}</h3>
+                                        <p className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${darkMode ? "text-indigo-400" : "text-indigo-600"}`}>
+                                            {cert.issuer}
+                                        </p>
+                                        <h3 className="mt-1.5 text-lg font-bold leading-snug">{cert.title}</h3>
                                         {cert.credentialId && (
-                                            <p className={`mb-4 font-mono text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                            <p className={`mt-2 font-mono text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
                                                 ID: {cert.credentialId}
                                             </p>
                                         )}
-                                        <div className={`mt-auto flex items-center justify-between border-t pt-4 ${darkMode ? "border-white/10" : "border-slate-200"}`}>
-                                            <span className="text-xs font-semibold text-emerald-500">{cert.date}</span>
-                                            {cert.link && (
-                                                <a 
-                                                    href={cert.link} 
-                                                    target="_blank" 
-                                                    rel="noopener noreferrer"
-                                                    className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${darkMode ? "text-cyan-300 hover:text-white" : "text-indigo-600 hover:text-indigo-800"}`}
-                                                >
-                                                    Verify <i className="fas fa-external-link-alt text-[10px]"></i>
-                                                </a>
-                                            )}
-                                        </div>
+                                    </div>
+
+                                    <div className={`mt-6 flex items-center justify-between border-t pt-4 ${darkMode ? "border-white/10" : "border-slate-100"}`}>
+                                        <span className="text-xs font-semibold text-emerald-500">{cert.date}</span>
+                                        {cert.link && (
+                                            <a 
+                                                href={cert.link} 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${darkMode ? "text-cyan-300 hover:text-white" : "text-indigo-600 hover:text-indigo-800"}`}
+                                            >
+                                                Verify <i className="fas fa-external-link-alt text-[10px]"></i>
+                                            </a>
+                                        )}
                                     </div>
                                 </article>
                             ))}
-                        </div>
 
-                        {/* More Certifications on LinkedIn */}
-                        <div className="mt-12 text-center">
+                            {/* LinkedIn More Certifications Card */}
                             <a 
                                 href="https://linkedin.com/in/amitkumar7988" 
                                 target="_blank" 
                                 rel="noopener noreferrer"
-                                className={`inline-flex items-center gap-3 rounded-2xl border px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-1 ${darkMode ? "border-white/15 bg-white/5 text-white hover:border-cyan-400/40 hover:bg-white/10" : "border-slate-200 bg-slate-50 text-slate-800 shadow-sm hover:border-indigo-300 hover:bg-white"}`}
+                                className={`group flex flex-col items-center justify-center rounded-3xl border border-dashed p-6 text-center transition-all duration-300 hover:-translate-y-1 ${darkMode ? "border-white/20 bg-white/[0.02] hover:border-indigo-400/50 hover:bg-indigo-500/5" : "border-slate-300 bg-slate-50/70 hover:border-indigo-400 hover:bg-indigo-50/40"}`}
                             >
-                                <i className="fab fa-linkedin text-lg text-[#0A66C2]"></i>
-                                <span>View More Certifications on LinkedIn</span>
-                                <i className="fas fa-arrow-right text-xs"></i>
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A66C2]/15 text-[#0A66C2] mb-4 transition-transform group-hover:scale-110">
+                                    <i className="fab fa-linkedin-in text-xl"></i>
+                                </div>
+                                <h3 className="text-base font-bold">More on LinkedIn</h3>
+                                <p className={`mt-1 text-xs max-w-[220px] ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                    Explore additional badges, workshops & credentials on my LinkedIn profile.
+                                </p>
+                                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400">
+                                    Open LinkedIn <i className="fas fa-arrow-right text-[10px]"></i>
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -613,40 +824,81 @@
             );
         };
 
-        // --- CONTACT COMPONENT ---
+        // --- CONTACT SECTION ---
         const Contact = ({ darkMode }) => {
-            const inputClass = `w-full rounded-2xl border px-4 py-3.5 text-sm outline-none transition-all focus:ring-4 ${darkMode ? "border-white/10 bg-white/5 text-white focus:border-cyan-400/40 focus:ring-cyan-400/10" : "border-slate-200 bg-slate-50 text-slate-900 focus:border-indigo-300 focus:ring-indigo-500/10"}`;
+            const inputClass = `w-full rounded-xl border px-4 py-3 text-sm outline-none transition-all focus:ring-2 ${darkMode ? "border-white/10 bg-[#090d16] text-white placeholder:text-slate-500 focus:border-indigo-400 focus:ring-indigo-500/20" : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-indigo-500/15"}`;
             
             return (
-                <section id="contact" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
-                    <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                        <div className="mb-16 text-center">
-                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">CON<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">TACT</span></h2>
-                        </div>
-                        <div className={`mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] border lg:grid-cols-[0.85fr_1.15fr] ${darkMode ? "border-white/10 bg-white/5 shadow-2xl" : "border-slate-200 bg-white shadow-xl"}`}>
-                            <div className={`p-8 lg:p-10 ${darkMode ? "border-b border-white/10 lg:border-b-0 lg:border-r bg-white/5" : "border-b border-slate-200 lg:border-b-0 lg:border-r bg-slate-50"}`}>
-                                <h3 className="text-2xl font-bold sm:text-3xl">Let's build something great.</h3>
-                                <p className={`mt-4 text-sm leading-7 ${darkMode ? "text-slate-400" : "text-slate-600"}`}>I'm open to full-stack development opportunities, internships, and interesting ideas.</p>
-                                <div className="mt-9 space-y-4">
-                                    <div className="flex items-center gap-4">
-                                        <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${darkMode ? "bg-white/10 text-cyan-300" : "bg-indigo-50 text-indigo-600"}`}><i className="fas fa-envelope"></i></div>
-                                        <div><p className="text-xs font-medium text-slate-500">Email</p><p className="text-sm font-semibold">kumaramit02934@gmail.com</p></div>
-                                    </div>
-                                    <div className="flex items-center gap-4">
-                                        <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${darkMode ? "bg-white/10 text-cyan-300" : "bg-indigo-50 text-indigo-600"}`}><i className="fas fa-map-marker-alt"></i></div>
-                                        <div><p className="text-xs font-medium text-slate-500">Location</p><p className="text-sm font-semibold">Karnal, Haryana, India</p></div>
+                <section id="contact" className={`py-20 sm:py-24 border-t ${darkMode ? "border-white/5 bg-[#0b101b]" : "border-slate-200/60 bg-slate-50/70"}`}>
+                    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                        <div className={`grid overflow-hidden rounded-3xl border lg:grid-cols-[0.9fr_1.1fr] ${darkMode ? "border-white/10 bg-[#0f1523]" : "border-slate-200 bg-white shadow-sm"}`}>
+                            {/* Left Info */}
+                            <div className={`p-7 sm:p-10 flex flex-col justify-between ${darkMode ? "border-b lg:border-b-0 lg:border-r border-white/10 bg-white/[0.02]" : "border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/60"}`}>
+                                <div>
+                                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400 mb-3">
+                                        // Contact
+                                    </p>
+                                    <h2 className="text-3xl font-extrabold tracking-tight">Let's work together.</h2>
+                                    <p className={`mt-3 text-sm leading-7 ${darkMode ? "text-slate-400" : "text-slate-600"}`}>
+                                        Have an internship opportunity, full-stack project, or campus AI collaboration in mind? Drop a message and I'll get back to you promptly.
+                                    </p>
+
+                                    <div className="mt-8 space-y-4">
+                                        <a href="mailto:kumaramit02934@gmail.com" className="flex items-center gap-3.5 group">
+                                            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${darkMode ? "bg-indigo-500/15 text-indigo-400" : "bg-indigo-50 text-indigo-600"}`}>
+                                                <i className="fas fa-envelope text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs text-slate-500">Email</p>
+                                                <p className="text-sm font-semibold group-hover:text-indigo-400 transition-colors break-all">kumaramit02934@gmail.com</p>
+                                            </div>
+                                        </a>
+                                        <div className="flex items-center gap-3.5">
+                                            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${darkMode ? "bg-cyan-500/15 text-cyan-400" : "bg-cyan-50 text-cyan-600"}`}>
+                                                <i className="fas fa-map-marker-alt text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <p className="text-xs text-slate-500">Location</p>
+                                                <p className="text-sm font-semibold">Karnal, Haryana, India</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
+
+                                <div className="mt-8 flex items-center gap-3 pt-6 border-t border-slate-200/10">
+                                    <a href="https://github.com/localhostamit" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold ${darkMode ? "border-white/10 bg-white/5 hover:bg-white/10" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
+                                        <i className="fab fa-github"></i> GitHub
+                                    </a>
+                                    <a href="https://linkedin.com/in/amitkumar7988" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold ${darkMode ? "border-white/10 bg-white/5 hover:bg-white/10" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
+                                        <i className="fab fa-linkedin-in"></i> LinkedIn
+                                    </a>
+                                </div>
                             </div>
-                            <div className="p-8 lg:p-10">
-                                <form action="https://formsubmit.co/kumaramit02934@gmail.com" method="POST" className="space-y-5">
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                        <input type="text" name="name" className={inputClass} placeholder="Your Name" required />
-                                        <input type="email" name="email" className={inputClass} placeholder="Email Address" required />
+
+                            {/* Right Form */}
+                            <div className="p-7 sm:p-10">
+                                <form action="https://formsubmit.co/kumaramit02934@gmail.com" method="POST" className="space-y-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium mb-1.5 text-slate-400">Name</label>
+                                            <input type="text" name="name" className={inputClass} placeholder="John Doe" required />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium mb-1.5 text-slate-400">Email</label>
+                                            <input type="email" name="email" className={inputClass} placeholder="john@example.com" required />
+                                        </div>
                                     </div>
-                                    <input type="text" name="_subject" className={inputClass} placeholder="Subject" required />
-                                    <textarea name="message" rows="5" className={`${inputClass} resize-none`} placeholder="Message" required></textarea>
-                                    <button type="submit" className="w-full rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 px-6 py-4 text-sm font-semibold text-white shadow-lg transition-transform hover:-translate-y-1">Send Message</button>
+                                    <div>
+                                        <label className="block text-xs font-medium mb-1.5 text-slate-400">Subject</label>
+                                        <input type="text" name="_subject" className={inputClass} placeholder="Project / Internship Inquiry" required />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-medium mb-1.5 text-slate-400">Message</label>
+                                        <textarea name="message" rows="4" className={`${inputClass} resize-none`} placeholder="Tell me about what you're building..." required></textarea>
+                                    </div>
+                                    <button type="submit" className="w-full rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all hover:bg-indigo-500">
+                                        Send Message <i className="fas fa-paper-plane ml-1.5 text-xs"></i>
+                                    </button>
                                 </form>
                             </div>
                         </div>
@@ -655,63 +907,15 @@
             );
         };
 
-        // --- FOOTER COMPONENT ---
+        // --- FOOTER ---
         const Footer = ({ darkMode }) => (
-            <footer className={`border-t py-6 transition-colors duration-500 ${darkMode ? "border-white/10 bg-[#060912] text-slate-400" : "border-slate-200 bg-white text-slate-500"}`}>
-                <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center text-sm md:flex-row md:text-left">
-                    <p>© {new Date().getFullYear()} Amit Kumar. All Rights Reserved.</p>
-                    <p>Designed with React & Tailwind CSS</p>
+            <footer className={`border-t py-6 ${darkMode ? "border-white/10 bg-[#090d16] text-slate-400" : "border-slate-200 bg-white text-slate-500"}`}>
+                <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center text-xs sm:flex-row sm:px-6">
+                    <p>© {new Date().getFullYear()} Amit Kumar. Built with React & Tailwind CSS.</p>
+                    <p className="font-mono">Karnal, Haryana · India</p>
                 </div>
             </footer>
         );
-
-        // --- 404 NOT FOUND COMPONENT ---
-        const NotFound = ({ darkMode }) => {
-            return (
-                <section className={`min-h-screen flex items-center justify-center relative overflow-hidden ${darkMode ? "bg-[#161b22]" : "bg-slate-900"}`}>
-                    <div className="absolute inset-0 opacity-70 pointer-events-none">
-                        <div className="absolute top-[15%] left-[25%] w-1.5 h-1.5 bg-white rounded-full"></div>
-                        <div className="absolute top-[35%] left-[85%] w-2 h-2 bg-white rounded-full"></div>
-                        <div className="absolute top-[65%] left-[15%] w-1 h-1 bg-white rounded-full"></div>
-                        <div className="absolute top-[85%] left-[75%] w-1.5 h-1.5 bg-white rounded-full"></div>
-                        <div className="absolute top-[45%] left-[45%] w-1 h-1 bg-white rounded-full"></div>
-                        <div className="absolute top-[20%] left-[70%] w-1 h-1 bg-white rounded-full"></div>
-                        <div className="absolute top-[75%] left-[30%] w-2 h-2 bg-white rounded-full"></div>
-                    </div>
-
-                    <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-12">
-                        <div className="text-center md:text-left flex-1">
-                            <h3 className="text-[#f59e0b] text-xl md:text-2xl font-semibold tracking-wide">Houston,</h3>
-                            <h3 className="text-[#f59e0b] text-xl md:text-2xl font-semibold tracking-wide mb-2">we have a problem.</h3>
-                            <h1 className="text-9xl md:text-[180px] font-extrabold text-white leading-none tracking-tighter mb-2">404</h1>
-                            <h2 className="text-4xl md:text-5xl text-[#f59e0b] font-bold mb-2">Page not found</h2>
-                            <p className="text-lg md:text-xl text-white font-mono mb-10">https://amitkumar.me/</p>
-                            <a href="/" className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-yellow-500 text-slate-900 px-8 py-3.5 rounded-[2rem] font-bold transition-all hover:-translate-y-1 shadow-lg">
-                                Learn more <i className="fas fa-chevron-right text-sm ml-1"></i>
-                            </a>
-                        </div>
-
-                        <div className="flex-1 flex justify-center w-full max-w-md md:max-w-full relative">
-                            <style>{`
-                                @keyframes astronaut-float {
-                                    0% { transform: translateY(0px); }
-                                    50% { transform: translateY(-15px); }
-                                    100% { transform: translateY(0px); }
-                                }
-                                .animate-float {
-                                    animation: astronaut-float 6s ease-in-out infinite;
-                                }
-                            `}</style>
-                            <img 
-                                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgM57btiQHB_J-icR6QEMMMpYzlvvGXi1h2lVqVyQB1HI2G0nc6icEz6VjUx_L3oIBH1E09AvfAjRfkDfRUbw_8mtFzfaVK59VRiB9-VxtpP8Ynh5RIFpCMrzPhkRPvdrO6Mm8JUO2gZIz9R0e4uvR9ZXV8MyxVYPXKfuU8q-CQUmtZkJCsVXEQC-FiMCiO/s1600/image-removebg-preview.png" 
-                                alt="Astronaut on Moon" 
-                                className="w-full h-auto object-contain drop-shadow-2xl animate-float"
-                            />
-                        </div>
-                    </div>
-                </section>
-            );
-        };
 
         // --- APP ROOT ---
         const App = () => {
@@ -726,9 +930,8 @@
                 <div className="min-h-screen">
                     <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
                     <Home darkMode={darkMode} />
-                    <Overview darkMode={darkMode} />
-                    <Experience darkMode={darkMode} />
-                    <Leadership darkMode={darkMode} />
+                    <AboutBento darkMode={darkMode} />
+                    <TrainTimeline darkMode={darkMode} />
                     <Projects darkMode={darkMode} />
                     <Certificates darkMode={darkMode} />
                     <Contact darkMode={darkMode} />
