@@ -60,12 +60,48 @@
     <script type="text/babel" data-presets="react,env">
         const { useState, useEffect, useRef } = React;
 
+        // --- BRAND SVG LOGOS ---
+        const GoogleLogo = ({ className = "w-6 h-6" }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+        );
+
+        const GeminiLogo = ({ className = "w-6 h-6" }) => (
+            <svg className={className} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google Gemini">
+                <defs>
+                    <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#4285F4" />
+                        <stop offset="50%" stopColor="#9B72CB" />
+                        <stop offset="100%" stopColor="#D96570" />
+                    </linearGradient>
+                </defs>
+                <path d="M14 0C14 7.73199 7.73199 14 0 14C7.73199 14 14 20.268 14 28C14 20.268 20.268 14 28 14C20.268 14 14 7.73199 14 0Z" fill="url(#geminiGrad)"/>
+            </svg>
+        );
+
+        const SamsungInnovationLogo = ({ darkMode }) => (
+            <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-center rounded-xl bg-[#1428A0] px-3 py-1.5 shadow-md">
+                    <span className="font-extrabold tracking-[0.14em] text-white text-xs sm:text-sm">SAMSUNG</span>
+                </div>
+                <div className="flex flex-col leading-tight">
+                    <span className={`text-[11px] font-bold uppercase tracking-wider ${darkMode ? "text-cyan-300" : "text-[#1428A0]"}`}>Innovation</span>
+                    <span className={`text-[10px] font-semibold uppercase tracking-widest ${darkMode ? "text-slate-400" : "text-slate-500"}`}>Campus</span>
+                </div>
+            </div>
+        );
+
         // --- NAVIGATION COMPONENT ---
         const Navbar = ({ darkMode, setDarkMode }) => {
             const [isMenuOpen, setIsMenuOpen] = useState(false);
             const navLinks = [
                 { href: "#home", label: "Home" },
                 { href: "#overview", label: "Overview" },
+                { href: "#leadership", label: "Leadership" },
                 { href: "#projects", label: "Projects" },
                 { href: "#certifications", label: "Certifications" },
                 { href: "#contact", label: "Contact" },
@@ -150,8 +186,20 @@
                                 Hi, I'm <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">Amit Kumar</span>
                             </h1>
                             <p className={`mx-auto mt-6 max-w-2xl text-base font-light leading-6 sm:text-lg lg:mx-0 ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                                Self-driven frontend developer experienced in building and managing platforms serving over 10,000+ users. I specialize in React, JavaScript, API integrations, and creating clean interfaces.
+                                Self-driven developer experienced in building and managing platforms serving over 10,000+ users. I specialize in React, JavaScript, API integrations, and driving campus AI initiatives.
                             </p>
+
+                            {/* Current Leadership Pills */}
+                            <div className="mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start">
+                                <a href="#leadership" className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-slate-200 hover:border-blue-400/40" : "border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:border-blue-300"}`}>
+                                    <GeminiLogo className="w-4 h-4" />
+                                    <span>Google Gemini Student Ambassador</span>
+                                </a>
+                                <a href="#leadership" className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all hover:-translate-y-0.5 ${darkMode ? "border-white/10 bg-white/5 text-slate-200 hover:border-indigo-400/40" : "border-slate-200 bg-white/90 text-slate-700 shadow-sm hover:border-indigo-300"}`}>
+                                    <span className="inline-block h-2 w-2 rounded-full bg-[#1428A0] ring-2 ring-blue-400/50"></span>
+                                    <span>Batch Captain · Samsung Innovation Campus '26 (AI)</span>
+                                </a>
+                            </div>
                             
                             <div className="mt-8 flex justify-center gap-3 lg:justify-start perspective-1500">
                                 <a href="mailto:kumaramit02934@gmail.com" className={`group flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-500 transform-3d hover:-translate-y-2 hover:rotate-12 ${darkMode ? "border-white/10 bg-white/5 hover:bg-cyan-400/10 text-slate-200 hover:text-cyan-300" : "border-slate-200 bg-white hover:border-indigo-300 text-slate-700 hover:text-indigo-600"}`}>
@@ -172,13 +220,13 @@
                                 <div className={`absolute inset-[22%] rounded-full border border-dashed ${darkMode ? "border-slate-500/65" : "border-slate-400/70"}`} />
                                 <TechnologyOrbit technologies={OUTER_TECHNOLOGIES} duration="15s" inner={false} darkMode={darkMode}/>
                                 <TechnologyOrbit technologies={INNER_TECHNOLOGIES} duration="10s" inner={true} darkMode={darkMode}/>
-                              <div className="absolute inset-[26%] z-10 overflow-hidden rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-2xl border-4 border-white/10">
-    <img 
-        src="profile.jpg" 
-        alt="Amit Kumar" 
-        className="h-full w-full object-cover scale-110"
-    />
-</div>
+                                <div className="absolute inset-[26%] z-10 overflow-hidden rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-2xl border-4 border-white/10">
+                                    <img 
+                                        src="profile.jpg" 
+                                        alt="Amit Kumar" 
+                                        className="h-full w-full object-cover scale-110"
+                                    />
+                                </div>
                             </figure>
                         </div>
                     </div>
@@ -192,19 +240,23 @@
                 {
                     title: "Background",
                     icon: "fas fa-user",
-                    content: "Hi, I'm Amit Kumar, a passionate Full-Stack Web Developer. I enjoy building responsive, scalable, and user-focused web applications utilizing modern frameworks and API integrations."
+                    content: "Hi, I'm Amit Kumar, a passionate Full-Stack Web Developer and campus tech leader. I enjoy building responsive, scalable, and user-focused web applications utilizing modern frameworks, AI tools, and API integrations."
                 },
                 {
                     title: "Education",
                     icon: "fas fa-graduation-cap",
                     items: [
-                        { duration: "Expected 2027", degree: "B.Sc. Computer Applications (BCA)", institution: "Kurukshetra University (KUK)" }
+                        { 
+                            duration: "Expected 2027", 
+                            degree: "Bachelor of Computer Applications (BCA)", 
+                            institution: "Shaheed Udham Singh Government College, Matak Majri, Indri (Karnal) · Kurukshetra University (KUK)" 
+                        }
                     ]
                 },
                 {
                     title: "Skillset",
                     icon: "fas fa-laptop-code",
-                    content: "Frontend: HTML5, CSS, JS, React.js, Tailwind. Backend: Firebase, APIs, C/C++/Java Basics. Tools: Git/GitHub, Linux, SEO, Blogger CMS."
+                    content: "Frontend: HTML5, CSS, JS, React.js, Tailwind. Backend: Firebase, APIs, C/C++/Java Basics. Tools: Git/GitHub, Linux, SEO, Blogger CMS, Generative AI."
                 }
             ];
 
@@ -243,6 +295,89 @@
             );
         };
 
+        // --- LEADERSHIP & ROLES COMPONENT ---
+        const Leadership = ({ darkMode }) => {
+            return (
+                <section id="leadership" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
+                    <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+                        <div className="mb-16 text-center">
+                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">LEADER<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">SHIP</span></h2>
+                        </div>
+
+                        <div className="grid gap-7 md:grid-cols-2 perspective-1500">
+                            {/* Google Gemini Student Ambassador Card */}
+                            <article className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-2 ${darkMode ? "border-white/10 bg-white/5 hover:border-blue-400/35 shadow-xl" : "border-slate-200 bg-white hover:border-blue-300 shadow-lg"}`}>
+                                <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-[#4285F4] via-[#9B72CB] to-[#D96570]"></div>
+                                <div className="p-7 flex flex-col h-full">
+                                    <div className="mb-6 flex items-center justify-between gap-4">
+                                        <div className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2 ${darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-slate-50"}`}>
+                                            <GoogleLogo className="w-6 h-6" />
+                                            <span className={`h-5 w-px ${darkMode ? "bg-white/15" : "bg-slate-300"}`}></span>
+                                            <div className="flex items-center gap-1.5">
+                                                <GeminiLogo className="w-5 h-5" />
+                                                <span className="text-sm font-bold tracking-tight bg-gradient-to-r from-[#4285F4] via-[#9B72CB] to-[#D96570] bg-clip-text text-transparent">Gemini</span>
+                                            </div>
+                                        </div>
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                            Current
+                                        </span>
+                                    </div>
+
+                                    <p className={`text-xs font-bold uppercase tracking-widest mb-1.5 ${darkMode ? "text-blue-400" : "text-blue-600"}`}>
+                                        Team Gemini · Google
+                                    </p>
+                                    <h3 className="text-2xl font-bold leading-snug mb-3">
+                                        Google Gemini Student Ambassador
+                                    </h3>
+                                    <p className={`text-sm leading-7 mb-6 flex-grow ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                                        Representing Google Gemini on campus by hosting AI awareness sessions, hands-on workshops, and mentoring students to build practical Gemini-powered projects.
+                                    </p>
+
+                                    <div className={`mt-auto flex items-start gap-2.5 border-t pt-4 text-xs font-medium ${darkMode ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}>
+                                        <i className="fas fa-university mt-0.5 text-blue-400"></i>
+                                        <span>Shaheed Udham Singh Government College, Matak Majri, Indri, Karnal</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            {/* Samsung Innovation Campus Batch Captain Card */}
+                            <article className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-2 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/35 shadow-xl" : "border-slate-200 bg-white hover:border-indigo-300 shadow-lg"}`}>
+                                <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-[#1428A0] via-blue-500 to-cyan-400"></div>
+                                <div className="p-7 flex flex-col h-full">
+                                    <div className="mb-6 flex items-center justify-between gap-4">
+                                        <SamsungInnovationLogo darkMode={darkMode} />
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                            Batch 2026
+                                        </span>
+                                    </div>
+
+                                    <p className={`text-xs font-bold uppercase tracking-widest mb-1.5 ${darkMode ? "text-cyan-400" : "text-[#1428A0]"}`}>
+                                        AI Cohort · Leadership
+                                    </p>
+                                    <h3 className="text-2xl font-bold leading-snug mb-3">
+                                        Batch Captain — Samsung Innovation Campus
+                                    </h3>
+                                    <p className={`text-sm leading-7 mb-6 flex-grow ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                                        Leading and coordinating the Batch 2026 Artificial Intelligence Cohort, facilitating peer collaboration, and driving applied AI capstone initiatives.
+                                    </p>
+
+                                    <div className={`mt-auto flex items-center justify-between border-t pt-4 text-xs font-medium ${darkMode ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}>
+                                        <span className="inline-flex items-center gap-2">
+                                            <i className="fas fa-brain text-cyan-400"></i>
+                                            Artificial Intelligence Track
+                                        </span>
+                                        <span className={`font-semibold ${darkMode ? "text-cyan-300" : "text-[#1428A0]"}`}>2026 Cohort</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
         // --- PROJECTS COMPONENT ---
         const Projects = ({ darkMode }) => {
             const projects = [
@@ -253,7 +388,7 @@
             ];
 
             return (
-                <section id="projects" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
+                <section id="projects" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
                     <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">PRO<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">JECTS</span></h2>
@@ -288,7 +423,7 @@
             ];
 
             return (
-                <section id="certifications" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
+                <section id="certifications" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
                     <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">CERTI<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">FICATIONS</span></h2>
@@ -321,7 +456,7 @@
             const inputClass = `w-full rounded-2xl border px-4 py-3.5 text-sm outline-none transition-all focus:ring-4 ${darkMode ? "border-white/10 bg-white/5 text-white focus:border-cyan-400/40 focus:ring-cyan-400/10" : "border-slate-200 bg-slate-50 text-slate-900 focus:border-indigo-300 focus:ring-indigo-500/10"}`;
             
             return (
-                <section id="contact" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
+                <section id="contact" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
                     <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">CON<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">TACT</span></h2>
@@ -367,11 +502,11 @@
                 </div>
             </footer>
         );
+
         // --- 404 NOT FOUND COMPONENT ---
         const NotFound = ({ darkMode }) => {
             return (
                 <section className={`min-h-screen flex items-center justify-center relative overflow-hidden ${darkMode ? "bg-[#161b22]" : "bg-slate-900"}`}>
-                    {/* Star Background Simulation */}
                     <div className="absolute inset-0 opacity-70 pointer-events-none">
                         <div className="absolute top-[15%] left-[25%] w-1.5 h-1.5 bg-white rounded-full"></div>
                         <div className="absolute top-[35%] left-[85%] w-2 h-2 bg-white rounded-full"></div>
@@ -383,30 +518,17 @@
                     </div>
 
                     <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-12">
-                        
-                        {/* Left: Text Content */}
                         <div className="text-center md:text-left flex-1">
                             <h3 className="text-[#f59e0b] text-xl md:text-2xl font-semibold tracking-wide">Houston,</h3>
                             <h3 className="text-[#f59e0b] text-xl md:text-2xl font-semibold tracking-wide mb-2">we have a problem.</h3>
-                            
-                            <h1 className="text-9xl md:text-[180px] font-extrabold text-white leading-none tracking-tighter mb-2">
-                                404
-                            </h1>
-                            
-                            <h2 className="text-4xl md:text-5xl text-[#f59e0b] font-bold mb-2">
-                                Page not found
-                            </h2>
-                            <p className="text-lg md:text-xl text-white font-mono mb-10">
-                                https://amitkumar.me/
-                            </p>
-                            
-                            {/* Replaced 'w3lab.rs' with your domain, directing user back to home */}
+                            <h1 className="text-9xl md:text-[180px] font-extrabold text-white leading-none tracking-tighter mb-2">404</h1>
+                            <h2 className="text-4xl md:text-5xl text-[#f59e0b] font-bold mb-2">Page not found</h2>
+                            <p className="text-lg md:text-xl text-white font-mono mb-10">https://amitkumar.me/</p>
                             <a href="/" className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-yellow-500 text-slate-900 px-8 py-3.5 rounded-[2rem] font-bold transition-all hover:-translate-y-1 shadow-lg">
                                 Learn more <i className="fas fa-chevron-right text-sm ml-1"></i>
                             </a>
                         </div>
 
-                        {/* Right: Astronaut Image */}
                         <div className="flex-1 flex justify-center w-full max-w-md md:max-w-full relative">
                             <style>{`
                                 @keyframes astronaut-float {
@@ -418,7 +540,6 @@
                                     animation: astronaut-float 6s ease-in-out infinite;
                                 }
                             `}</style>
-                            {/* Make sure to save your astronaut image in the same directory and update the src below */}
                             <img 
                                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgM57btiQHB_J-icR6QEMMMpYzlvvGXi1h2lVqVyQB1HI2G0nc6icEz6VjUx_L3oIBH1E09AvfAjRfkDfRUbw_8mtFzfaVK59VRiB9-VxtpP8Ynh5RIFpCMrzPhkRPvdrO6Mm8JUO2gZIz9R0e4uvR9ZXV8MyxVYPXKfuU8q-CQUmtZkJCsVXEQC-FiMCiO/s1600/image-removebg-preview.png" 
                                 alt="Astronaut on Moon" 
@@ -431,7 +552,6 @@
         };
 
         // --- APP ROOT ---
-       // --- APP ROOT ---
         const App = () => {
             const [darkMode, setDarkMode] = useState(true);
 
@@ -445,6 +565,7 @@
                     <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
                     <Home darkMode={darkMode} />
                     <Overview darkMode={darkMode} />
+                    <Leadership darkMode={darkMode} />
                     <Projects darkMode={darkMode} />
                     <Certificates darkMode={darkMode} />
                     <Contact darkMode={darkMode} />
@@ -458,5 +579,3 @@
     </script>
 </body>
 </html>
-
-     
