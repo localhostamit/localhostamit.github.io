@@ -83,6 +83,42 @@
             </svg>
         );
 
+        const AnthropicLogo = ({ className = "w-7 h-7", darkMode }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Anthropic">
+                <path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0H10.17L16.74 20h-3.603l-1.307-3.427H4.918L3.61 20H0L6.569 3.52zm4.132 9.959L8.374 7.367l-2.327 6.112h4.654z" fill={darkMode ? "#F5E6D3" : "#191919"}/>
+            </svg>
+        );
+
+        const IndiaAILogo = ({ darkMode }) => (
+            <div className="flex items-center gap-1.5" aria-label="IndiaAI">
+                <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="13" stroke="url(#indiaAiGrad)" strokeWidth="2.5" strokeDasharray="4 2" />
+                    <circle cx="16" cy="16" r="6" stroke="#1D4ED8" strokeWidth="1.8" />
+                    <circle cx="16" cy="16" r="2" fill="#FF9933" />
+                    <defs>
+                        <linearGradient id="indiaAiGrad" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stopColor="#FF9933" />
+                            <stop offset="50%" stopColor="#3B82F6" />
+                            <stop offset="100%" stopColor="#138808" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span className="text-sm font-extrabold tracking-tight">
+                    <span className="text-[#FF9933]">India</span>
+                    <span className={darkMode ? "text-cyan-300" : "text-[#138808]"}>AI</span>
+                </span>
+            </div>
+        );
+
+        const RelianceLogo = ({ darkMode }) => (
+            <div className="flex items-center gap-2" aria-label="Reliance Skill Academy">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 text-xs font-extrabold text-white shadow-sm">
+                    R
+                </span>
+                <span className={`text-xs font-bold tracking-tight ${darkMode ? "text-slate-200" : "text-slate-800"}`}>Reliance</span>
+            </div>
+        );
+
         const SamsungInnovationLogo = ({ darkMode }) => (
             <div className="flex items-center gap-2.5">
                 <div className="flex items-center justify-center rounded-xl bg-[#1428A0] px-3 py-1.5 shadow-md">
@@ -101,6 +137,7 @@
             const navLinks = [
                 { href: "#home", label: "Home" },
                 { href: "#overview", label: "Overview" },
+                { href: "#experience", label: "Experience" },
                 { href: "#leadership", label: "Leadership" },
                 { href: "#projects", label: "Projects" },
                 { href: "#certifications", label: "Certifications" },
@@ -186,7 +223,7 @@
                                 Hi, I'm <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">Amit Kumar</span>
                             </h1>
                             <p className={`mx-auto mt-6 max-w-2xl text-base font-light leading-6 sm:text-lg lg:mx-0 ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                                Self-driven developer experienced in building and managing platforms serving over 10,000+ users. I specialize in React, JavaScript, API integrations, and driving campus AI initiatives.
+                                Self-driven developer experienced in building and managing platforms serving over 10,000+ users. I specialize in React, MERN stack, API integrations, and driving campus AI initiatives.
                             </p>
 
                             {/* Current Leadership Pills */}
@@ -256,7 +293,7 @@
                 {
                     title: "Skillset",
                     icon: "fas fa-laptop-code",
-                    content: "Frontend: HTML5, CSS, JS, React.js, Tailwind. Backend: Firebase, APIs, C/C++/Java Basics. Tools: Git/GitHub, Linux, SEO, Blogger CMS, Generative AI."
+                    content: "Frontend: HTML5, CSS, JS, React.js, Tailwind. Backend: Node.js, Express, MongoDB, Firebase, APIs, C/C++/Java. Tools: Git/GitHub, Linux, SEO, Blogger CMS, Generative AI."
                 }
             ];
 
@@ -295,10 +332,71 @@
             );
         };
 
+        // --- EXPERIENCE COMPONENT ---
+        const Experience = ({ darkMode }) => {
+            return (
+                <section id="experience" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
+                    <div className="relative mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+                        <div className="mb-16 text-center">
+                            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">EXPERI<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">ENCE</span></h2>
+                        </div>
+
+                        <article className={`group relative overflow-hidden rounded-3xl border p-7 sm:p-9 transition-all duration-700 hover:-translate-y-1.5 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/30 shadow-xl" : "border-slate-200 bg-white hover:border-indigo-300 shadow-lg"}`}>
+                            <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400"></div>
+                            
+                            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                                <div className="flex items-start gap-4">
+                                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${darkMode ? "bg-indigo-500/15 text-cyan-300 border border-indigo-400/20" : "bg-indigo-50 text-indigo-600 border border-indigo-100"}`}>
+                                        <i className="fas fa-briefcase"></i>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-bold leading-snug">Web Development Intern</h3>
+                                        <p className={`mt-1 text-sm font-semibold ${darkMode ? "text-cyan-300" : "text-indigo-600"}`}>
+                                            TechPrecision Innovations India Private Limited · Internship
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className={`flex flex-col sm:items-end text-xs font-medium gap-1.5 ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 border ${darkMode ? "border-white/10 bg-white/5 text-slate-200" : "border-slate-200 bg-slate-50 text-slate-700"}`}>
+                                        <i className="far fa-calendar-alt text-cyan-400"></i> Jun 2026 - Jul 2026 · 2 mos
+                                    </span>
+                                    <span className="inline-flex items-center gap-1.5 px-1">
+                                        <i className="fas fa-map-marker-alt text-indigo-400"></i> Karnal, Haryana, India · On-site
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p className={`mt-6 text-sm leading-7 ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                                During my internship at Precisiontech Innovation India Pvt Ltd, I focused on modern web development, particularly with the MERN stack. This role allowed me to deepen my understanding of version control using Git and GitHub while collaborating on deployment processes. The experience provided valuable insights into the dynamic culture of a startup, enhancing both my technical skills and adaptability.
+                            </p>
+
+                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-5 border-slate-200/20">
+                                <div className="flex flex-wrap gap-2">
+                                    {["MERN Stack", "Git & GitHub", "Deployment", "Full-Stack"].map((skill, idx) => (
+                                        <span key={idx} className={`text-xs px-3 py-1 rounded-full font-medium ${darkMode ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/20" : "bg-indigo-50 text-indigo-700 border border-indigo-200"}`}>
+                                            {skill}
+                                        </span>
+                                    ))}
+                                </div>
+                                <a 
+                                    href="https://media.licdn.com/dms/image/v2/D4D2DAQGBTHMBWhDpwA/profile-treasury-document-images_1920/B4DZ_DLwDYIoAk-/1/1785686066901?e=1797465600&v=beta&t=gjxko1VNzXhkxg_3IckIu7WsdPcG40cbb5a4SiSdvTE" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 px-4 py-2 text-xs font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5"
+                                >
+                                    <i className="fas fa-certificate"></i> View Certificate <i className="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            );
+        };
+
         // --- LEADERSHIP & ROLES COMPONENT ---
         const Leadership = ({ darkMode }) => {
             return (
-                <section id="leadership" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
+                <section id="leadership" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
                     <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">LEADER<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">SHIP</span></h2>
@@ -388,7 +486,7 @@
             ];
 
             return (
-                <section id="projects" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
+                <section id="projects" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
                     <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">PRO<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">JECTS</span></h2>
@@ -417,13 +515,49 @@
         // --- CERTIFICATES COMPONENT ---
         const Certificates = ({ darkMode }) => {
             const certs = [
-                { title: "Front End Web Development", issuer: "Reliance Skill Academy", date: "Completed", icon: "fas fa-code", gradient: "from-cyan-400 via-blue-500 to-indigo-500" },
-                { title: "Yuva AI for All", issuer: "Government Initiative", date: "Completed", icon: "fas fa-robot", gradient: "from-blue-500 via-indigo-500 to-violet-500" },
-                { title: "FCCB", issuer: "Hartron", date: "Completed", icon: "fas fa-desktop", gradient: "from-orange-500 via-amber-500 to-yellow-400" }
+                {
+                    title: "AI Fluency Framework & Foundations",
+                    issuer: "Anthropic",
+                    date: "Issued Apr 2026",
+                    credentialId: "ifqg86cscrut",
+                    link: "https://verify.skilljar.com/c/ifqg86cscrut",
+                    logo: <AnthropicLogo className="w-7 h-7" darkMode={darkMode} />,
+                    gradient: "from-amber-400 via-orange-400 to-rose-400"
+                },
+                {
+                    title: "Introduction to AI",
+                    issuer: "Google · Coursera",
+                    date: "Issued Jun 2026",
+                    link: "https://www.coursera.org/account/accomplishments/verify/NG1MP2PJK3SL",
+                    logo: <GoogleLogo className="w-7 h-7" />,
+                    gradient: "from-[#4285F4] via-[#34A853] to-[#FBBC05]"
+                },
+                {
+                    title: "Front End Web Development",
+                    issuer: "Reliance Skill Academy",
+                    date: "Completed",
+                    link: "https://media.licdn.com/dms/image/v2/D562DAQFPU1EbrhQmFw/profile-treasury-image-shrink_1920_1920/B56Z6_mUaiGkAg-/0/1781330954162?e=1797084000&v=beta&t=fPg6gJf92VmBSPDYzXnnD5qvcOPrdfJPluAZ5TC4cyU",
+                    logo: <RelianceLogo darkMode={darkMode} />,
+                    gradient: "from-cyan-400 via-blue-500 to-indigo-500"
+                },
+                {
+                    title: "Yuva AI for All",
+                    issuer: "IndiaAI · Government Initiative",
+                    date: "Completed",
+                    logo: <IndiaAILogo darkMode={darkMode} />,
+                    gradient: "from-[#FF9933] via-blue-500 to-[#138808]"
+                },
+                {
+                    title: "FCCB",
+                    issuer: "Hartron",
+                    date: "Completed",
+                    logo: <i className="fas fa-desktop text-2xl text-amber-400"></i>,
+                    gradient: "from-orange-500 via-amber-500 to-yellow-400"
+                }
             ];
 
             return (
-                <section id="certifications" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
+                <section id="certifications" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
                     <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">CERTI<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">FICATIONS</span></h2>
@@ -433,18 +567,46 @@
                                 <article key={index} className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-700 transform-3d hover:-translate-y-3 ${darkMode ? "border-white/10 bg-white/5 hover:border-cyan-400/25 shadow-lg" : "border-slate-200 bg-white hover:border-indigo-200 shadow-xl"}`}>
                                     <div className={`absolute left-0 top-0 h-1 w-full bg-gradient-to-r ${cert.gradient}`}></div>
                                     <div className="p-6 flex flex-col h-full">
-                                        <div className={`flex h-14 w-14 items-center justify-center rounded-2xl mb-6 ${darkMode ? "bg-white/10" : "bg-slate-100"}`}>
-                                            <i className={`${cert.icon} text-2xl`}></i>
+                                        <div className={`inline-flex h-14 w-fit min-w-[3.5rem] items-center justify-center rounded-2xl px-3.5 mb-6 ${darkMode ? "bg-white/10" : "bg-slate-100"}`}>
+                                            {cert.logo}
                                         </div>
                                         <p className={`mb-2 text-xs font-bold uppercase tracking-widest ${darkMode ? "text-cyan-400" : "text-indigo-600"}`}>{cert.issuer}</p>
-                                        <h3 className="mb-5 text-xl font-bold leading-snug">{cert.title}</h3>
+                                        <h3 className="mb-2 text-xl font-bold leading-snug">{cert.title}</h3>
+                                        {cert.credentialId && (
+                                            <p className={`mb-4 font-mono text-xs ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
+                                                ID: {cert.credentialId}
+                                            </p>
+                                        )}
                                         <div className={`mt-auto flex items-center justify-between border-t pt-4 ${darkMode ? "border-white/10" : "border-slate-200"}`}>
-                                            <span className={`text-sm ${darkMode ? "text-slate-400" : "text-slate-500"}`}>Status</span>
-                                            <span className="text-sm font-semibold text-emerald-500">{cert.date}</span>
+                                            <span className="text-xs font-semibold text-emerald-500">{cert.date}</span>
+                                            {cert.link && (
+                                                <a 
+                                                    href={cert.link} 
+                                                    target="_blank" 
+                                                    rel="noopener noreferrer"
+                                                    className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${darkMode ? "text-cyan-300 hover:text-white" : "text-indigo-600 hover:text-indigo-800"}`}
+                                                >
+                                                    Verify <i className="fas fa-external-link-alt text-[10px]"></i>
+                                                </a>
+                                            )}
                                         </div>
                                     </div>
                                 </article>
                             ))}
+                        </div>
+
+                        {/* More Certifications on LinkedIn */}
+                        <div className="mt-12 text-center">
+                            <a 
+                                href="https://linkedin.com/in/amitkumar7988" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className={`inline-flex items-center gap-3 rounded-2xl border px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-1 ${darkMode ? "border-white/15 bg-white/5 text-white hover:border-cyan-400/40 hover:bg-white/10" : "border-slate-200 bg-slate-50 text-slate-800 shadow-sm hover:border-indigo-300 hover:bg-white"}`}
+                            >
+                                <i className="fab fa-linkedin text-lg text-[#0A66C2]"></i>
+                                <span>View More Certifications on LinkedIn</span>
+                                <i className="fas fa-arrow-right text-xs"></i>
+                            </a>
                         </div>
                     </div>
                 </section>
@@ -456,7 +618,7 @@
             const inputClass = `w-full rounded-2xl border px-4 py-3.5 text-sm outline-none transition-all focus:ring-4 ${darkMode ? "border-white/10 bg-white/5 text-white focus:border-cyan-400/40 focus:ring-cyan-400/10" : "border-slate-200 bg-slate-50 text-slate-900 focus:border-indigo-300 focus:ring-indigo-500/10"}`;
             
             return (
-                <section id="contact" className={`relative py-24 ${darkMode ? "bg-[#0a0f1c] text-white" : "bg-white text-slate-950"}`}>
+                <section id="contact" className={`relative py-24 ${darkMode ? "bg-[#070b14] text-white" : "bg-slate-50 text-slate-950"}`}>
                     <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
                         <div className="mb-16 text-center">
                             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">CON<span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">TACT</span></h2>
@@ -565,6 +727,7 @@
                     <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
                     <Home darkMode={darkMode} />
                     <Overview darkMode={darkMode} />
+                    <Experience darkMode={darkMode} />
                     <Leadership darkMode={darkMode} />
                     <Projects darkMode={darkMode} />
                     <Certificates darkMode={darkMode} />
